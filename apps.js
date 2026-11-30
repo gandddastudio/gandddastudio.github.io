@@ -53,6 +53,18 @@ export const APPS = [
     status: "soon",
   },
   {
+    id: "esta-antojandome",
+    name:    { es: "¡Está antojándomeeeee!", en: "¡Está antojándomeeeee!" },
+    tagline: { es: "Arma antojos mexicanos por capas antes de que el antojo te gane.",
+               en: "Build Mexican street-food cravings layer by layer before the craving wins." },
+    category: "juegos",
+    size: "sm",
+    accent: "#FF8A3D",
+    tags: { es: ["20 ANTOJOS", "ANTOJO DEL DÍA"], en: ["20 CRAVINGS", "DAILY CRAVING"] },
+    playId: "com.ganddda.esta_antojandome",
+    status: "soon",
+  },
+  {
     id: "mi-cafe-dice",
     name:    { es: "Mi Café Dice", en: "My Coffee Says" },
     tagline: { es: "Lee el fondo de tu taza y tu horóscopo del día.",
