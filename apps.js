@@ -24,6 +24,7 @@ export const CATEGORIES = {
   juegos:       { es: "Juegos",            en: "Games",          color: "#C6FF3D" },
   herramientas: { es: "Herramientas",      en: "Tools",          color: "#3EF0C1" },
   misterio:     { es: "Suerte y misterio", en: "Luck & mystery", color: "#A98BFF" },
+  bienestar:    { es: "Bienestar",         en: "Wellbeing",      color: "#FF7FAE" },
 };
 
 export const APPS = [
@@ -39,6 +40,18 @@ export const APPS = [
     playId: "com.ganddda.michis_amasadores",
     status: "soon",
     video: "media/michis.mp4",
+  },
+  {
+    id: "weq",
+    name:    { es: "WeQ", en: "WeQ" },
+    tagline: { es: "Una mascota que vive en tu pantalla, te pregunta cómo te sientes y te acompaña hacia tus metas.",
+               en: "A pet that lives on your screen, asks how you feel and walks with you toward your goals." },
+    category: "bienestar",
+    size: "wide",
+    accent: "#FF7FAE",
+    tags: { es: ["IA EN TU TELÉFONO", "ES · EN · PT"], en: ["ON-DEVICE AI", "ES · EN · PT"] },
+    playId: "com.ganddda.weq",
+    status: "soon",
   },
   {
     id: "zzzas",

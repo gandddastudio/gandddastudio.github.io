@@ -163,6 +163,29 @@ APPS = [
              "<b>Progress:</b> stored only on your phone.",
              "This app has no ads. It only connects to the internet for optional Google Play purchases.",
          ]}),
+    dict(slug="weq", carpeta="weq", id="com.ganddda.weq",
+         nombre={"es": "WeQ", "en": "WeQ"},
+         lema={"es": "Una mascota que vive en tu pantalla y te acompaña con tu ánimo y tus metas.",
+               "en": "A pet that lives on your screen and keeps you company with your mood and goals."},
+         actualizado={"es": "30 de noviembre de 2026", "en": "November 30, 2026"},
+         extras=[ADS, IAP],
+         datos={"es": [
+             "<b>WeQ no es una app médica</b> ni sustituye a un profesional. No diagnostica ni etiqueta a nadie.",
+             "<b>Tu ánimo, tus notas, tus metas y la plática con tu WeQ:</b> se guardan solo en tu teléfono. Nadie más los ve y puedes borrarlo todo desde Opciones › «Borrar todo».",
+             "<b>Mostrar sobre otras apps:</b> para que tu WeQ te acompañe en la pantalla. La app no lee ni graba lo que haces en otras apps; solo sabe si la pantalla está encendida, si el teléfono está acostado o en pantalla completa (para esconderse) y cuándo desbloqueas (para saludarte).",
+             "<b>Notificaciones:</b> el aviso diario y los recordatorios de los pasitos de tus metas, si los activas, y el aviso fijo que deja esconder a tu WeQ.",
+             "<b>IA en tu teléfono (opcional):</b> si la enciendes, usa la IA que ya trae tu teléfono (Gemini Nano) o descarga por Wi-Fi un modelo (Gemma, unos 2.6 GB, desde Hugging Face) que funciona dentro del teléfono. Tus mensajes no se envían a ningún servidor. Al apagarla, el modelo se borra.",
+             "<b>Reportes de la IA:</b> solo si tú decides reportar una respuesta, se envían a Ganddda Studio esa respuesta, tu mensaje y el motivo, para mejorar los filtros de seguridad. Antes de enviarlo, la app te muestra exactamente qué se enviará.",
+             "<b>Contacto de confianza y líneas de ayuda:</b> el nombre y el número se guardan en tu teléfono. La app solo abre WhatsApp, los mensajes o el marcador con el texto o el número listos; tú decides si envías o llamas. Nada se envía solo.",
+         ], "en": [
+             "<b>WeQ is not a medical app</b> and does not replace a professional. It never diagnoses or labels anyone.",
+             "<b>Your mood, notes, goals and chats with your WeQ:</b> stored only on your phone. No one else sees them, and you can erase everything from Settings › “Erase everything”.",
+             "<b>Display over other apps:</b> so your WeQ can keep you company on screen. The app does not read or record what you do in other apps; it only knows whether the screen is on, whether the phone is sideways or full screen (to hide) and when you unlock (to say hi).",
+             "<b>Notifications:</b> the daily reminder and your goal-step reminders, if you turn them on, and the ongoing notification that lets you hide your WeQ.",
+             "<b>AI on your phone (optional):</b> if you turn it on, it uses the AI already on your phone (Gemini Nano) or downloads over Wi-Fi a model (Gemma, about 2.6 GB, from Hugging Face) that runs inside your phone. Your messages are never sent to a server. Turning it off deletes the model.",
+             "<b>AI reports:</b> only if you choose to report a reply, that reply, your message and the reason are sent to Ganddda Studio to improve the safety filters. Before sending, the app shows you exactly what will be sent.",
+             "<b>Trusted contact and helplines:</b> the name and number are stored on your phone. The app only opens WhatsApp, messages or the dialer with the text or number ready; you decide whether to send or call. Nothing is sent automatically.",
+         ]}),
 ]
 
 
@@ -540,7 +563,7 @@ def generar(lang):
         cuerpo = f"""<article class="doc wrap">
 <img class="mini" src="{'../' * (prof0 + 1)}img/{a['slug']}.png" alt="" width="72" height="72">
 <h1>{t['pol_title']} · {nombre}</h1>
-<p class="fecha">{t['updated']}: {ACTUALIZADO[lang]}</p>
+<p class="fecha">{t['updated']}: {a.get('actualizado', ACTUALIZADO)[lang]}</p>
 {chr(10).join(secs)}
 </article>"""
         otro_pol = (f"../en/privacy/{a['slug']}.html" if lang == "es"
