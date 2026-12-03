@@ -207,19 +207,19 @@ APPS = [
          ]}),
     dict(slug="letrero-neon", carpeta="letrero_neon", id="com.ganddda.letrero_neon",
          nombre={"es": "Letrero Neón LED", "en": "Neon LED Sign"},
-         lema={"es": "Escribe un mensaje y muéstralo en grande, con brillo de neón o de LED y letras que bailan.",
-               "en": "Type a message and show it big, with a neon or LED glow and dancing letters."},
+         lema={"es": "Escribe un mensaje y muéstralo en grande, con brillo de neón o de LED y letras que prenden al ritmo de la música.",
+               "en": "Type a message and show it big, with a neon or LED glow and letters that flash to the beat of the music."},
          actualizado={"es": "3 de diciembre de 2026", "en": "December 3, 2026"},
          # Desde la 1.1.0: cinta de anuncios, comercial con premio y versión completa (0.99 USD).
          extras=[ADS, IAP],
          omitir=("share",),
          datos={"es": [
              "<b>Tu mensaje:</b> se usa solo en tu teléfono para mostrar el letrero. No se guarda ni se envía a ningún lado.",
-             "<b>Letras al ritmo:</b> la música sale de la propia app (ritmos hechos por Ganddda Studio). La app no usa el micrófono.",
+             "<b>Micrófono (solo con «Letras al ritmo»):</b> si lo enciendes y das permiso, la app escucha el micrófono para medir el volumen al momento y prender las letras con cada golpe de la música. No graba, no guarda y no envía audio; deja de escuchar al cerrar el letrero o al salir de la app.",
              "<b>Preferencias:</b> si vibra o no, si compraste la versión completa y hasta cuándo dura tu prueba del ritmo se guardan solo en tu teléfono.",
          ], "en": [
              "<b>Your message:</b> used only on your phone to show the sign. It is not stored or sent anywhere.",
-             "<b>Letters on the beat:</b> the music comes from the app itself (beats made by Ganddda Studio). The app does not use the microphone.",
+             "<b>Microphone (only with “Letters on the beat”):</b> if you turn it on and allow it, the app listens to the microphone to measure the volume in the moment and light the letters with each beat of the music. It does not record, store or send audio, and it stops listening when you close the sign or leave the app.",
              "<b>Preferences:</b> whether it vibrates, whether you bought the full version and when your rhythm trial ends are stored only on your phone.",
          ]}),
 ]
