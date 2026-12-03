@@ -207,26 +207,20 @@ APPS = [
          ]}),
     dict(slug="letrero-neon", carpeta="letrero_neon", id="com.ganddda.letrero_neon",
          nombre={"es": "Letrero Neón LED", "en": "Neon LED Sign"},
-         lema={"es": "Escribe un mensaje y muéstralo en grande, con brillo de neón o de LED.",
-               "en": "Type a message and show it big, with a neon or LED glow."},
+         lema={"es": "Escribe un mensaje y muéstralo en grande, con brillo de neón o de LED y letras que bailan.",
+               "en": "Type a message and show it big, with a neon or LED glow and dancing letters."},
          actualizado={"es": "3 de diciembre de 2026", "en": "December 3, 2026"},
-         extras=[],
-         # Sin anuncios, compras ni internet: el resumen y el borrado se dicen distinto y no hay «Compartir».
+         # Desde la 1.1.0: cinta de anuncios, comercial con premio y versión completa (0.99 USD).
+         extras=[ADS, IAP],
          omitir=("share",),
          datos={"es": [
              "<b>Tu mensaje:</b> se usa solo en tu teléfono para mostrar el letrero. No se guarda ni se envía a ningún lado.",
-             "<b>Vibración:</b> la app vibra al abrir y al mostrar el letrero; puedes apagarla en Opciones. Esa preferencia se guarda solo en tu teléfono.",
-             "Esta app no tiene anuncios ni compras y no se conecta a internet.",
-         ], "sum": {
-             "es": "No pedimos que te registres, no tenemos servidores propios y no recopilamos ni vendemos datos. Letrero Neón LED no se conecta a internet: todo se queda en tu teléfono.",
-             "en": "We don't ask you to sign up, we don't run our own servers and we don't collect or sell any data. Neon LED Sign doesn't connect to the internet: everything stays on your phone.",
-         }, "del": {
-             "es": "Lo único que guarda la app (si vibra o no) se queda en tu teléfono y se borra al desinstalarla o al borrar sus datos desde los ajustes de Android.",
-             "en": "The only thing the app stores (whether it vibrates) stays on your phone and is deleted when you uninstall the app or clear its data in Android settings.",
-         }, "en": [
+             "<b>Letras al ritmo:</b> la música sale de la propia app (ritmos hechos por Ganddda Studio). La app no usa el micrófono.",
+             "<b>Preferencias:</b> si vibra o no, si compraste la versión completa y hasta cuándo dura tu prueba del ritmo se guardan solo en tu teléfono.",
+         ], "en": [
              "<b>Your message:</b> used only on your phone to show the sign. It is not stored or sent anywhere.",
-             "<b>Vibration:</b> the app vibrates when it opens and when the sign is shown; you can turn it off in Options. That preference is stored only on your phone.",
-             "This app has no ads or purchases and does not connect to the internet.",
+             "<b>Letters on the beat:</b> the music comes from the app itself (beats made by Ganddda Studio). The app does not use the microphone.",
+             "<b>Preferences:</b> whether it vibrates, whether you bought the full version and when your rhythm trial ends are stored only on your phone.",
          ]}),
 ]
 
