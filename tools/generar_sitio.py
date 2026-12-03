@@ -205,6 +205,29 @@ APPS = [
              "<b>AI reports:</b> only if you choose to report a reply, that reply, your message and the reason are sent to Ganddda Studio to improve the safety filters. Before sending, the app shows you exactly what will be sent.",
              "<b>Trusted contact and helplines:</b> the name and number are stored on your phone. The app only opens WhatsApp, messages or the dialer with the text or number ready; you decide whether to send or call. Nothing is sent automatically.",
          ]}),
+    dict(slug="letrero-neon", carpeta="letrero_neon", id="com.ganddda.letrero_neon",
+         nombre={"es": "Letrero Neón LED", "en": "Neon LED Sign"},
+         lema={"es": "Escribe un mensaje y muéstralo en grande, con brillo de neón o de LED.",
+               "en": "Type a message and show it big, with a neon or LED glow."},
+         actualizado={"es": "3 de diciembre de 2026", "en": "December 3, 2026"},
+         extras=[],
+         # Sin anuncios, compras ni internet: el resumen y el borrado se dicen distinto y no hay «Compartir».
+         omitir=("share",),
+         datos={"es": [
+             "<b>Tu mensaje:</b> se usa solo en tu teléfono para mostrar el letrero. No se guarda ni se envía a ningún lado.",
+             "<b>Vibración:</b> la app vibra al abrir y al mostrar el letrero; puedes apagarla en Opciones. Esa preferencia se guarda solo en tu teléfono.",
+             "Esta app no tiene anuncios ni compras y no se conecta a internet.",
+         ], "sum": {
+             "es": "No pedimos que te registres, no tenemos servidores propios y no recopilamos ni vendemos datos. Letrero Neón LED no se conecta a internet: todo se queda en tu teléfono.",
+             "en": "We don't ask you to sign up, we don't run our own servers and we don't collect or sell any data. Neon LED Sign doesn't connect to the internet: everything stays on your phone.",
+         }, "del": {
+             "es": "Lo único que guarda la app (si vibra o no) se queda en tu teléfono y se borra al desinstalarla o al borrar sus datos desde los ajustes de Android.",
+             "en": "The only thing the app stores (whether it vibrates) stays on your phone and is deleted when you uninstall the app or clear its data in Android settings.",
+         }, "en": [
+             "<b>Your message:</b> used only on your phone to show the sign. It is not stored or sent anywhere.",
+             "<b>Vibration:</b> the app vibrates when it opens and when the sign is shown; you can turn it off in Options. That preference is stored only on your phone.",
+             "This app has no ads or purchases and does not connect to the internet.",
+         ]}),
 ]
 
 
@@ -567,7 +590,8 @@ def generar(lang):
     # Políticas
     for a in APPS:
         nombre = a["nombre"][lang]
-        secs = [f"<h2>{t['sum_t']}</h2><p>{t['sum']}</p>",
+        resumen = a["datos"]["sum"][lang] if "sum" in a["datos"] else t["sum"]
+        secs = [f"<h2>{t['sum_t']}</h2><p>{resumen}</p>",
                 f"<h2>{t['who_t']}</h2><p>{t['who'].format(app=nombre, mail=CONTACTO)}</p>",
                 f"<h2>{t['data_t']}</h2><ul>" + "".join(f"<li>{d}</li>" for d in a["datos"][lang]) + "</ul>"]
         if ADS in a["extras"] and "kids" not in a["datos"]:
@@ -575,9 +599,12 @@ def generar(lang):
         if IAP in a["extras"]:
             secs.append(f"<h2>{t['iap_t']}</h2><p>{t['iap']}</p>")
         for k in ("share", "kids", "del", "chg"):
+            if k in a.get("omitir", ()):
+                continue
             body = t["dele"] if k == "del" else t[k]
-            if k == "kids" and "kids" in a["datos"]:
-                body = a["datos"]["kids"][lang]
+            # Textos propios de la app (por ejemplo, Familias en Michis o una app sin internet).
+            if k in ("kids", "del") and k in a["datos"]:
+                body = a["datos"][k][lang]
             secs.append(f"<h2>{t[k + '_t']}</h2><p>{body}</p>")
         cuerpo = f"""<article class="doc wrap">
 <img class="mini" src="{'../' * (prof0 + 1)}img/{a['slug']}.png" alt="" width="72" height="72">
