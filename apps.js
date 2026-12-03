@@ -126,6 +126,18 @@ export const APPS = [
     status: "soon",
   },
   {
+    id: "umbral",
+    name:    { es: "Umbral", en: "Umbral" },
+    tagline: { es: "Monitor paranormal: cámara, EMF, golpes, sonido y psicofonías en una bitácora. Registra lo que los sensores pueden medir.",
+               en: "Paranormal monitor: camera, EMF, knocks, sound and EVP in one log. It records what the sensors can measure." },
+    category: "misterio",
+    size: "sm",
+    accent: "#7FE0C2",
+    tags: { es: ["BITÁCORA MULTISENSOR", "ES · EN · PT"], en: ["MULTISENSOR LOG", "ES · EN · PT"] },
+    playId: "com.ganddda.umbral",
+    status: "soon",
+  },
+  {
     id: "me-graban",
     name:    { es: "¿Me Graban?", en: "Am I on Camera?" },
     tagline: { es: "Te ayuda a buscar cámaras ocultas en tu habitación: reflejo del lente, red Wi-Fi y más.",
