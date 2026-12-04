@@ -321,11 +321,11 @@ def enlaces_redes(clase):
 
 UI = {
     "es": dict(home="index.html", support="soporte.html", pol_dir="privacidad",
-               nav_apps="Apps", nav_about="Acerca de", nav_support="Soporte", other="EN", other_lang="en",
+               nav_apps="Apps", nav_about="Acerca de", nav_support="Soporte", nav_tests="Zona de Pruebas", tests_cta="Entra a la Zona de Pruebas", tests_note="Prueba nuestras apps antes que nadie.", other="EN", other_lang="en",
                skip="Saltar al contenido", sound="Sonido", made="Hecho en México", social="Redes sociales",
                desc="Ganddda Studio: apps y juegos divertidos para todos, hechos en México. Michis, mosquitos, suerte, tarot y más."),
     "en": dict(home="index.html", support="support.html", pol_dir="privacy",
-               nav_apps="Apps", nav_about="About", nav_support="Support", other="ES", other_lang="es",
+               nav_apps="Apps", nav_about="About", nav_support="Support", nav_tests="Beta Zone", tests_cta="Enter the Beta Zone", tests_note="Try our apps before anyone else (page in Spanish).", other="ES", other_lang="es",
                skip="Skip to content", sound="Sound", made="Made in Mexico", social="Social media",
                desc="Ganddda Studio: fun apps and games for everyone, made in Mexico. Cats, mosquitoes, luck, tarot and more."),
 }
@@ -434,7 +434,7 @@ def pagina(lang, titulo, cuerpo, prof, otro_href, inicio=False):
 <header class="top"><div class="wrap">
   {marca}
   <nav class="nav" aria-label="Ganddda Studio">
-    <a href="{anc}#apps">{u['nav_apps']}</a><a href="{anc}#acerca">{u['nav_about']}</a><a href="{sup}">{u['nav_support']}</a>
+    <a href="{anc}#apps">{u['nav_apps']}</a><a href="{anc}#acerca">{u['nav_about']}</a><a href="{sup}">{u['nav_support']}</a><a class="nav-pruebas" href="{base}pruebas/">{u['nav_tests']}</a>
     <a class="idioma" href="{otro_href}" hreflang="{u['other_lang']}" lang="{u['other_lang']}">{u['other']}</a>{sonido}
   </nav>
 </div></header>
@@ -532,11 +532,13 @@ def generar(lang):
     bio = "\n".join(f"      <p>{p}</p>" for p in h["bio"])
     ficha = "\n".join(f"        <div><dt>{k}</dt><dd>{v.format(n=n)}</dd></div>" for k, v in h["ficha"])
     img = "../img" if lang == "en" else "img"
+    base_pruebas = "../" if lang == "en" else ""
     cuerpo = f"""<section class="hero wrap">
   <p class="kicker mono">{h['kicker']}</p>
   <h1>{h['h1']}</h1>
   <p class="lead">{h['lead']}</p>
   <ul class="stats mono">{stats}</ul>
+  <p class="cta-pruebas"><a class="btn-pruebas" href="{base_pruebas}pruebas/">{UI[lang]['tests_cta']}</a><span>{UI[lang]['tests_note']}</span></p>
 </section>
 <section class="catalogo wrap" id="apps" aria-labelledby="t-apps">
   <div class="barra">

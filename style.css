@@ -347,3 +347,11 @@ a:hover { color: var(--crema); }
 .pie-red span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .pie-red:hover { background: var(--linea); }
 @media (prefers-reduced-motion: reduce) { .red, .red:hover { transition: none; transform: none; } }
+
+/* Zona de Pruebas: liga en la navegación y botón en la portada */
+.nav a.nav-pruebas { color: var(--noche); background: var(--lima); font-weight: 700; }
+.nav a.nav-pruebas:hover { color: var(--noche); background: var(--lima); filter: brightness(1.08); }
+.cta-pruebas { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 26px 0 0; color: var(--suave); }
+.btn-pruebas { display: inline-flex; align-items: center; min-height: 46px; padding: 11px 22px; border-radius: 999px; background: var(--lima); color: var(--noche); font-weight: 700; text-decoration: none; }
+.btn-pruebas:hover { filter: brightness(1.08); }
+.btn-pruebas:focus-visible { outline: 3px solid var(--lavanda); outline-offset: 3px; }
