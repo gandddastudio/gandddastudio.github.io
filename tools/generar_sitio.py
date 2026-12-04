@@ -215,11 +215,11 @@ APPS = [
          omitir=("share",),
          datos={"es": [
              "<b>Tu mensaje:</b> se usa solo en tu teléfono para mostrar el letrero. No se guarda ni se envía a ningún lado.",
-             "<b>Micrófono (solo con «Letras al ritmo»):</b> si lo enciendes y das permiso, la app escucha el micrófono para medir el volumen al momento y prender las letras con cada golpe de la música. No graba, no guarda y no envía audio; deja de escuchar al cerrar el letrero o al salir de la app.",
+             "<b>Micrófono (solo con «Letras al ritmo»):</b> si lo enciendes y das permiso, la app escucha el micrófono para medir al momento el volumen de graves y agudos, y así iluminar las letras con la música. No graba, no guarda y no envía audio; deja de escuchar al cerrar el letrero o al salir de la app.",
              "<b>Preferencias:</b> si vibra o no, si compraste la versión completa y hasta cuándo dura tu prueba del ritmo se guardan solo en tu teléfono.",
          ], "en": [
              "<b>Your message:</b> used only on your phone to show the sign. It is not stored or sent anywhere.",
-             "<b>Microphone (only with “Letters on the beat”):</b> if you turn it on and allow it, the app listens to the microphone to measure the volume in the moment and light the letters with each beat of the music. It does not record, store or send audio, and it stops listening when you close the sign or leave the app.",
+             "<b>Microphone (only with “Letters on the beat”):</b> if you turn it on and allow it, the app listens to the microphone to measure, in the moment, the volume of bass and treble and light the letters with the music. It does not record, store or send audio, and it stops listening when you close the sign or leave the app.",
              "<b>Preferences:</b> whether it vibrates, whether you bought the full version and when your rhythm trial ends are stored only on your phone.",
          ]}),
 ]
