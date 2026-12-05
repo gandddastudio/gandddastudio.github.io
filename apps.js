@@ -42,6 +42,18 @@ export const APPS = [
     video: "media/michis.mp4",
   },
   {
+    id: "mariposa-monarca",
+    name:    { es: "Mariposa Monarca", en: "Monarch Butterfly" },
+    tagline: { es: "Vuela con Pápalo de Canadá a los bosques de México: une flores, libera mariposas y revive el santuario.",
+               en: "Fly with Pápalo from Canada to Mexico's forests: match flowers, free butterflies and bring the sanctuary back." },
+    category: "juegos",
+    size: "wide",
+    accent: "#F2842B",
+    tags: { es: ["50 NIVELES", "APTA PARA NIÑOS", "ES · EN · PT"], en: ["50 LEVELS", "KID FRIENDLY", "ES · EN · PT"] },
+    playId: "com.ganddda.mariposa_monarca",
+    status: "soon",
+  },
+  {
     id: "weq",
     name:    { es: "WeQ", en: "WeQ" },
     tagline: { es: "Una mascota que vive en tu pantalla, te pregunta cómo te sientes y te acompaña hacia tus metas.",

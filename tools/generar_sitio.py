@@ -168,6 +168,23 @@ APPS = [
              "<b>Notifications:</b> to let you know about lives or challenges, if you turn them on.",
              "<b>Progress and collection:</b> stored only on your phone.",
          ]}),
+    dict(slug="mariposa-monarca", carpeta="mariposa_monarca", id="com.ganddda.mariposa_monarca",
+         nombre={"es": "Mariposa Monarca", "en": "Monarch Butterfly"},
+         lema={"es": "Vuela con Pápalo de Canadá a México: une flores y libera mariposas.",
+               "en": "Fly with Pápalo from Canada to Mexico: match flowers and free butterflies."},
+         extras=[ADS, IAP],
+         datos={"es": [
+             "<b>Notificaciones:</b> para recordarte el reto del día, si las activas.",
+             "<b>Compartir:</b> la tarjeta de un dato curioso solo se comparte cuando tú tocas «Compartir», con la app que elijas. No lleva ningún dato tuyo.",
+             "<b>Progreso, santuario y diario:</b> se guardan solo en tu teléfono.",
+         ], "kids": {
+             "es": "Mariposa Monarca es apta para niños y cumple la política de Familias de Google Play. Todos los anuncios se piden como contenido para menores: no son personalizados, son aptos para todo público y no usan el identificador de publicidad para crear perfiles. No pedimos nombre, correo ni ubicación. Las compras requieren la autorización de la cuenta de Google Play del dispositivo; te recomendamos activar la aprobación de compras en Google Family Link. Madres, padres o tutores pueden escribirnos en cualquier momento.",
+             "en": "Monarch Butterfly is suitable for children and follows the Google Play Families policy. All ads are requested as child-directed: they are not personalized, are rated for all audiences and do not use the advertising ID to build profiles. We don't ask for a name, email or location. Purchases require authorization from the device's Google Play account; we recommend turning on purchase approval in Google Family Link. Parents or guardians can write to us at any time.",
+         }, "en": [
+             "<b>Notifications:</b> to remind you of the daily challenge, if you turn them on.",
+             "<b>Sharing:</b> a fun-fact card is only shared when you tap «Share», with the app you choose. It carries none of your data.",
+             "<b>Progress, sanctuary and journal:</b> stored only on your phone.",
+         ]}),
     dict(slug="diableros", carpeta="diableros_central", id="com.ganddda.diableros",
          nombre={"es": "Diableros de la Central", "en": "Diableros de la Central"},
          lema={"es": "¡Pásele, marchante!",
