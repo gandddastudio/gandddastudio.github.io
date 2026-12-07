@@ -410,6 +410,43 @@ for _app in CATALOGO:
 APPS = [POLITICAS[a["id"]] for a in CATALOGO]
 
 
+# Apps que ya tienen su política de privacidad publicada pero todavía no salen en el catálogo
+# (la portada y la Zona de Pruebas). Llevan su nombre aquí y su ícono en «icono».
+SOLO_POLITICA = [
+    dict(slug="arrancones", carpeta="arrancones", id="com.ganddda.arrancones",
+         icono="android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+         nombre={"es": "Arrancones: La Herencia", "en": "Arrancones: La Herencia"},
+         actualizado={"es": "7 de diciembre de 2026", "en": "December 7, 2026"},
+         extras=[ADS, IAP], ads_con_kids=True, omitir=("share",),
+         datos={"sum": {
+             "es": "No pedimos que te registres y no vendemos tus datos. Tu partida se queda en tu teléfono. Lo único que sale de él, además de lo que procesan los servicios de Google indicados abajo, es lo que tú decides enviar en «Sube tu auto», y lo puedes retirar cuando quieras.",
+             "en": "We don't ask you to sign up and we don't sell your data. Your game stays on your phone. The only thing that leaves it, besides what the Google services listed below process, is what you choose to send in «Upload your car», and you can withdraw it at any time.",
+         }, "es": [
+             "<b>Tu partida:</b> el dinero del juego, tus autos, tus tops y tus preferencias se guardan solo en tu teléfono.",
+             "<b>Aviso de fin de turno (opcional):</b> si lo enciendes, la app programa en tu teléfono una notificación para cuando termina tu turno en el lavado. No pasa por ningún servidor.",
+             "<b>«Sube tu auto» (opcional, solo con tu consentimiento):</b> si propones tu auto real como rival, recibimos el apodo del auto, el apodo del piloto, la marca, el modelo, la versión, las modificaciones, la apuesta inicial, la calle que elegiste, las fotos que envíes, la versión de la app, la fecha y una huella (SHA-256) de tu código de dueño. <b>No pedimos tu nombre, correo ni teléfono</b>, y los nombres reales que se escriban como apodo se descartan.",
+             "<b>Tus fotos:</b> antes de enviarlas, la app les quita la ubicación GPS y los datos de la cámara (EXIF). Si tu auto se publica, la foto lleva la placa, los rostros y los emblemas difuminados.",
+             "<b>Para qué usamos lo que envías:</b> solo para valorar tu auto y, si procede, adaptarlo y publicarlo como rival en el juego, con su apodo y el del piloto. La marca y el modelo no aparecen en el juego. No lo vendemos ni lo compartimos con terceros.",
+             "<b>Dónde se guarda:</b> en una hoja de cálculo y una carpeta privadas de Google Drive de Ganddda Studio, a través de un servicio de Google Apps Script. Google procesa esos datos según su <a href='https://policies.google.com/privacy'>política de privacidad</a>.",
+             "<b>Tu código de dueño:</b> tu teléfono guarda un código al azar (por ejemplo, ABCD-EFGH-JKLM-NPQR). Al servicio solo llega su huella, nunca el código. Con él ves el estado de tus propuestas y las retiras, aunque cambies de teléfono si lo apuntaste.",
+         ], "en": [
+             "<b>Your game:</b> in-game money, your cars, your top scores and your preferences are stored only on your phone.",
+             "<b>End-of-shift reminder (optional):</b> if you turn it on, the app schedules a notification on your phone for when your car-wash shift ends. It doesn't go through any server.",
+             "<b>«Upload your car» (optional, only with your consent):</b> if you propose your real car as a rival, we receive the car's nickname, the driver's nickname, make, model, version, modifications, starting bet, the street you chose, the photos you send, the app version, the date and a fingerprint (SHA-256) of your owner code. <b>We don't ask for your name, email or phone number</b>, and real names written as nicknames are discarded.",
+             "<b>Your photos:</b> before sending them, the app removes their GPS location and camera data (EXIF). If your car is published, the photo has the license plate, faces and badges blurred.",
+             "<b>What we use it for:</b> only to review your car and, if appropriate, adapt it and publish it as a rival in the game, with its nickname and the driver's. The make and model don't appear in the game. We don't sell it or share it with third parties.",
+             "<b>Where it is stored:</b> in a private spreadsheet and folder in Ganddda Studio's Google Drive, through a Google Apps Script service. Google processes that data under its <a href='https://policies.google.com/privacy'>privacy policy</a>.",
+             "<b>Your owner code:</b> your phone keeps a random code (for example, ABCD-EFGH-JKLM-NPQR). Only its fingerprint reaches the service, never the code. With it you can see the status of your proposals and withdraw them, even from another phone if you wrote it down.",
+         ], "kids": {
+             "es": "La app no está dirigida a menores de 13 años y no recopila a sabiendas datos de menores. Para enviar un auto en «Sube tu auto» hay que ser mayor de edad. Si crees que un menor nos envió datos, escríbenos y los borraremos.",
+             "en": "The app is not directed at children under 13 and does not knowingly collect data from minors. You must be an adult to send a car in «Upload your car». If you believe a minor sent us data, write to us and we will delete it.",
+         }, "del": {
+             "es": "Tu partida se borra al desinstalar la app o al borrar sus datos desde los ajustes de Android. <b>Tu consentimiento para «Sube tu auto» es revocable en cualquier momento:</b> en la app, «Sube tu auto» → «Retirar» o «Revocar mi consentimiento», o escribiéndonos con tu código de dueño. Al retirar tu propuesta, enviamos tus fotos a la papelera y borramos sus datos; solo queda el número de la propuesta, las fechas de envío y de retiro, la huella y la constancia de tu consentimiento, para probar que se hizo. Las fotos se eliminan por completo en un máximo de 30 días y, si tu auto ya estaba en el juego, sale en la siguiente actualización. También puedes escribirnos con tu código para ejercer tus derechos ARCO (acceso, rectificación, cancelación y oposición) conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares. Para los datos de anuncios, consulta la <a href='https://policies.google.com/privacy'>política de privacidad de Google</a>.",
+             "en": "Your game is deleted when you uninstall the app or clear its data in Android settings. <b>Your consent for «Upload your car» can be revoked at any time:</b> in the app, «Upload your car» → «Withdraw» or «Revoke my consent», or by writing to us with your owner code. When you withdraw a proposal, we move your photos to the trash and delete its data; only the proposal number, the submission and withdrawal dates, the fingerprint and the record of your consent remain, to prove it was done. Photos are fully deleted within 30 days and, if your car was already in the game, it leaves in the next update. You can also write to us with your code to access, correct, delete or object to the use of your data, as provided by Mexico's Federal Law on the Protection of Personal Data Held by Private Parties. For ad data, see <a href='https://policies.google.com/privacy'>Google's privacy policy</a>.",
+         }}),
+]
+
+
 def pagina(lang, titulo, cuerpo, prof, otro_href, inicio=False):
     u = UI[lang]
     base = "../" * prof
@@ -522,8 +559,8 @@ def escribir(ruta, texto):
 
 
 def iconos():
-    for a in APPS:
-        src = APPS_DIR / a.get("carpeta", "-") / "assets" / "icon" / "icon.png"
+    for a in APPS + SOLO_POLITICA:
+        src = APPS_DIR / a.get("carpeta", "-") / a.get("icono", "assets/icon/icon.png")
         if not src.exists():
             continue
         im = Image.open(src).convert("RGBA")
@@ -601,13 +638,14 @@ def generar(lang):
     escribir(pre / t["support"], pagina(lang, f"{t['sup_title']} · Ganddda Studio", cuerpo, prof0, otro_sup))
 
     # Políticas
-    for a in APPS:
+    for a in APPS + SOLO_POLITICA:
         nombre = a["nombre"][lang]
         resumen = a["datos"]["sum"][lang] if "sum" in a["datos"] else t["sum"]
         secs = [f"<h2>{t['sum_t']}</h2><p>{resumen}</p>",
                 f"<h2>{t['who_t']}</h2><p>{t['who'].format(app=nombre, mail=CONTACTO)}</p>",
                 f"<h2>{t['data_t']}</h2><ul>" + "".join(f"<li>{d}</li>" for d in a["datos"][lang]) + "</ul>"]
-        if ADS in a["extras"] and "kids" not in a["datos"]:
+        # Un texto propio de menores quita la sección de anuncios (apps de Familias), salvo ads_con_kids.
+        if ADS in a["extras"] and ("kids" not in a["datos"] or a.get("ads_con_kids")):
             secs.append(f"<h2>{t['ads_t']}</h2><p>{t['ads']}</p>")
         if IAP in a["extras"]:
             secs.append(f"<h2>{t['iap_t']}</h2><p>{t['iap']}</p>")
