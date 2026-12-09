@@ -446,6 +446,29 @@ SOLO_POLITICA = [
              "es": "Tu partida se borra al desinstalar la app o al borrar sus datos desde los ajustes de Android. <b>Tu consentimiento para «Sube tu auto» es revocable en cualquier momento:</b> en la app, «Sube tu auto» → «Retirar» o «Revocar mi consentimiento», o escribiéndonos con tu código de dueño. Al retirar tu propuesta, enviamos tus fotos a la papelera y borramos sus datos; solo queda el número de la propuesta, las fechas de envío y de retiro, la huella y la constancia de tu consentimiento, para probar que se hizo. La copia de tu teléfono se borra en ese momento y las fotos del servicio se eliminan por completo en un máximo de 30 días y, si tu auto ya estaba en el juego, sale en la siguiente actualización. También puedes escribirnos con tu código para ejercer tus derechos ARCO (acceso, rectificación, cancelación y oposición) conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares. Para los datos de anuncios, consulta la <a href='https://policies.google.com/privacy'>política de privacidad de Google</a>.",
              "en": "Your game is deleted when you uninstall the app or clear its data in Android settings. <b>Your consent for «Upload your car» can be revoked at any time:</b> in the app, «Upload your car» → «Withdraw» or «Revoke my consent», or by writing to us with your owner code. When you withdraw a proposal, we move your photos to the trash and delete its data; only the proposal number, the submission and withdrawal dates, the fingerprint and the record of your consent remain, to prove it was done. The copy on your phone is deleted right away and the photos on the service are fully deleted within 30 days and, if your car was already in the game, it leaves in the next update. You can also write to us with your code to access, correct, delete or object to the use of your data, as provided by Mexico's Federal Law on the Protection of Personal Data Held by Private Parties. For ad data, see <a href='https://policies.google.com/privacy'>Google's privacy policy</a>.",
          }}),
+    dict(slug="universensualidad", carpeta="universensualidad", id="com.ganddda.universensualidad",
+         icono="android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+         nombre={"es": "Universensualidad", "en": "Universensualidad"},
+         actualizado={"es": "8 de diciembre de 2026", "en": "December 8, 2026"},
+         extras=[],
+         datos={"sum": {
+             "es": "Universensualidad no tiene anuncios, no pide registro y no se conecta a internet. Tu partida se queda en tu teléfono y no recopilamos ningún dato tuyo.",
+             "en": "Universensualidad has no ads, asks for no sign-up and does not connect to the internet. Your game stays on your phone and we don't collect any of your data.",
+         }, "es": [
+             "<b>Tu partida:</b> tu nombre en el juego, tu carrera, tus calificaciones, tus relaciones y tus preferencias se guardan solo en tu teléfono.",
+             "<b>Test inicial y avatar:</b> tus respuestas solo sirven para calcular las habilidades de tu personaje y se quedan en el teléfono.",
+             "<b>Logros:</b> los logros íntimos y de salud son privados y nunca salen del teléfono.",
+         ], "en": [
+             "<b>Your game:</b> your in-game name, major, grades, relationships and preferences are stored only on your phone.",
+             "<b>Starting quiz and avatar:</b> your answers are only used to calculate your character's skills and stay on the phone.",
+             "<b>Achievements:</b> intimate and health achievements are private and never leave the phone.",
+         ], "kids": {
+             "es": "Universensualidad es solo para mayores de 18 años: trata temas de relaciones y sexualidad entre adultos (sin desnudos). Todos los personajes son adultos.",
+             "en": "Universensualidad is for adults 18 and over only: it deals with relationships and sexuality between adults (no nudity). All characters are adults.",
+         }, "del": {
+             "es": "Como tu partida está solo en tu teléfono, se borra al desinstalar la app o al borrar sus datos desde los ajustes de Android. Nosotros no tenemos ninguna copia.",
+             "en": "Since your game is only on your phone, it is deleted when you uninstall the app or clear its data in Android settings. We don't keep any copy.",
+         }}),
 ]
 
 
