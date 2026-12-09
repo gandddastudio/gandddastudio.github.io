@@ -80,7 +80,7 @@ footer{color:var(--suave);font-size:14px;border-top:1px solid var(--linea)}
   <div class="wrap">
     <div class="arriba"><a class="marca" href="../">Ganddda <span>Studio</span></a><a class="volver" href="../">Volver al sitio</a></div>
     <h1>Pruébalas antes que nadie</h1>
-    <p class="lead">Trece apps hechas en México, en prueba en Google Play. Únete con tu cuenta de Google, instálalas gratis y cuéntanos qué te parecen. Tu opinión decide qué sale a la tienda.</p>
+    <p class="lead">Quince apps hechas en México, en prueba en Google Play. Únete con tu cuenta de Google, instálalas gratis y cuéntanos qué te parecen. Tu opinión decide qué sale a la tienda.</p>
     <div class="repisa">
       <div class="iconos" id="repisa"></div>
       <div class="tabla"></div>
@@ -147,8 +147,8 @@ const apps=[
  {g:'Juegos',n:'Zzzás: ¡Mosquitazo!',i:'zzzas',p:'com.ganddda.zzzas',d:'¡Ese zumbido no te deja dormir! Mueve el teléfono, encuéntralo y… ¡Zzzás!'},
  {g:'Juegos',n:'¡Está antojándomeeeee!',i:'antojandome',p:'com.ganddda.esta_antojandome',d:'Arma antojos mexicanos capa por capa antes de que el antojo te gane.'},
  {g:'Juegos',n:'¡Michis Amasadores!',i:'michis',p:'com.ganddda.michis_amasadores',d:'Amasa con patitas de michi, esculpe figuras y colecciona 21 michis. ¡Prr prr!'},
- {g:'Juegos',n:'Arrancones: La Herencia',i:'arrancones',p:'com.ganddda.arrancones',d:'Hereda un autolavado, arma tu nave y gana arrancones en calles legendarias.',pronto:true},
- {g:'Juegos',n:'Universensualidad',i:'universensualidad',p:'com.ganddda.universensualidad',d:'Liga, estudia y sobrevive nueve semestres de uni. Solo para mayores de 18.',pronto:true},
+ {g:'Juegos',n:'Arrancones: La Herencia',i:'arrancones',p:'com.ganddda.arrancones',d:'Hereda un autolavado, arma tu nave y gana arrancones en calles legendarias.',nueva:true},
+ {g:'Juegos',n:'Universensualidad',i:'universensualidad',p:'com.ganddda.universensualidad',d:'Liga, estudia y sobrevive nueve semestres de uni. Solo para mayores de 18.',nueva:true},
  {g:'Juegos',n:'Mariposa Monarca',i:'monarca',p:'com.ganddda.mariposa_monarca',d:'Vuela con Pápalo de Canadá a México: une flores y libera mariposas.'},
  {g:'Para ti',n:'Mi Café Dice',i:'cafe',p:'com.ganddda.micafedice',d:'Lee el fondo de tu taza de café y descubre tu horóscopo de cada día.'},
  {g:'Para ti',n:'Mi Suerte Hoy',i:'suerte',p:'com.ganddda.misuertehoy',d:'Tu color, número y frase de la suerte de cada día.'},
@@ -157,7 +157,7 @@ const apps=[
  {g:'Herramientas',n:'Mi Entrevista: Silla Caliente',i:'silla',p:'com.ganddda.sillacaliente',d:'Ensaya tu entrevista de trabajo con un entrevistador que no te la pone fácil.'},
  {g:'Herramientas',n:'¿Me Graban?',i:'megraban',p:'com.ganddda.me_graban',d:'Te ayuda a buscar cámaras ocultas en hoteles, rentas y probadores.'},
  {g:'Herramientas',n:'Letrero Neón LED',i:'letrero',p:'com.ganddda.letrero_neon',d:'Convierte tu teléfono en un letrero de neón o LED con tu mensaje.'},
- {g:'Herramientas',n:'Umbral: Monitor paranormal',i:'umbral',p:'com.ganddda.umbral',d:'Vigila la noche con la cámara, EMF, golpes y sonido. Todo queda registrado.',pronto:true}
+ {g:'Herramientas',n:'Umbral: Monitor paranormal',i:'umbral',p:'com.ganddda.umbral',d:'Vigila la noche con la cámara, EMF, golpes y sonido. Todo queda registrado.',nueva:true}
 ];
 const prueba=p=>'https://play.google.com/apps/testing/'+p;
 const tienda=p=>'https://play.google.com/store/apps/details?id='+p;
@@ -165,7 +165,7 @@ const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&q
 const id=a=>'app-'+a.i;
 document.getElementById('repisa').innerHTML=apps.map(a=>`<a href="#${id(a)}"><img src="img/${a.i}.png" alt="${esc(a.n)}"><small>${esc(a.n.split(':')[0])}</small></a>`).join('');
 const grupos=[...new Set(apps.map(a=>a.g))];
-const carta=a=>`<article class="carta" id="${id(a)}"><img src="img/${a.i}.png" alt=""><div><h3>${esc(a.n)}</h3><p>${esc(a.d)}</p></div>${a.pronto?'<div class="pronto">Muy pronto: todavía está en prueba interna. Te avisamos cuando abra.</div>':`<div class="acciones"><a class="btn lima" href="${prueba(a.p)}" target="_blank" rel="noopener">Unirme a la prueba</a><a class="btn borde" href="${tienda(a.p)}" target="_blank" rel="noopener">Abrir en Play</a></div>`}</article>`;
+const carta=a=>`<article class="carta" id="${id(a)}"><img src="img/${a.i}.png" alt=""><div><h3>${esc(a.n)}</h3><p>${esc(a.d)}</p></div>${a.pronto?'<div class="pronto">Muy pronto: todavía está en prueba interna. Te avisamos cuando abra.</div>':`<div class="acciones"><a class="btn lima" href="${prueba(a.p)}" target="_blank" rel="noopener">Unirme a la prueba</a><a class="btn borde" href="${tienda(a.p)}" target="_blank" rel="noopener">Abrir en Play</a></div>${a.nueva?'<div class="pronto">Recién llegada: si Play dice que aún no está disponible, vuelve a intentarlo en uno o dos días.</div>':''}`}</article>`;
 document.getElementById('catalogo').insertAdjacentHTML('beforeend',grupos.map(g=>`<div class="grupo">${esc(g)}</div><div class="cartas">${apps.filter(a=>a.g===g).map(carta).join('')}</div>`).join(''));
 const listas=apps.filter(a=>!a.pronto);
 const msj=`¡Hola! Te invito a probar las apps de Ganddda Studio antes de que salgan a la tienda 🙌
