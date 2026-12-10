@@ -38,7 +38,7 @@ export const APPS = [
     accent: "#F2A23A",
     tags: { es: ["21 MICHIS", "APTA PARA NIÑOS", "ES · EN · PT"], en: ["21 CATS", "KID FRIENDLY", "ES · EN · PT"] },
     playId: "com.ganddda.michis_amasadores",
-    status: "soon",
+    status: "new",
     video: "media/michis.mp4",
   },
   {
@@ -99,7 +99,7 @@ export const APPS = [
     accent: "#D59A5B",
     tags: { es: ["CÁMARA", "50 SÍMBOLOS"], en: ["CAMERA", "50 SYMBOLS"] },
     playId: "com.ganddda.micafedice",
-    status: "soon",
+    status: "new",
   },
   {
     id: "mi-suerte-hoy",
@@ -170,7 +170,7 @@ export const APPS = [
     accent: "#FF4D4D",
     tags: { es: ["SIN INTERNET", "SIN ANUNCIOS"], en: ["OFFLINE", "NO ADS"] },
     playId: "com.ganddda.diableros",
-    status: "soon",
+    status: "new",
   },
   {
     id: "letrero-neon",

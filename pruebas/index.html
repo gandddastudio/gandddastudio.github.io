@@ -60,6 +60,11 @@ h2.sec{font:800 clamp(26px,3.4vw,36px)/1.1 Syne,sans-serif;letter-spacing:-.01em
 .carta p{margin:0;color:var(--suave);font-size:15px}
 .acciones{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .acciones .btn{min-height:40px;padding:9px 14px;font-size:14px}
+.division{display:flex;align-items:center;gap:14px;margin:44px 0 6px;color:var(--menta);font:700 15px/1.2 "Space Grotesk",sans-serif;letter-spacing:.02em}
+.division:before,.division:after{content:"";flex:1;height:1px;background:var(--linea)}
+.division-nota{color:var(--suave);font-size:15px;margin:0 0 14px;text-align:center}
+.carta.prod{border-color:rgba(62,240,193,.35)}
+.listo{grid-column:1/-1;font-size:14px;color:var(--menta);background:rgba(62,240,193,.1);border-radius:12px;padding:10px 12px}
 .pronto{grid-column:1/-1;font-size:14px;color:var(--oro);background:rgba(242,201,76,.1);border-radius:12px;padding:10px 12px}
 .texto{background:var(--sup2);border:1px solid var(--linea);border-radius:22px;padding:20px;display:grid;gap:14px}
 .texto pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 "Space Grotesk",sans-serif;color:var(--crema);max-height:320px;overflow:auto}
@@ -80,7 +85,7 @@ footer{color:var(--suave);font-size:14px;border-top:1px solid var(--linea)}
   <div class="wrap">
     <div class="arriba"><a class="marca" href="../">Ganddda <span>Studio</span></a><a class="volver" href="../">Volver al sitio</a></div>
     <h1>Pruébalas antes que nadie</h1>
-    <p class="lead">Quince apps hechas en México, en prueba en Google Play. Únete con tu cuenta de Google, instálalas gratis y cuéntanos qué te parecen. Tu opinión decide qué sale a la tienda.</p>
+    <p class="lead">Doce apps hechas en México en prueba en Google Play, y tres que ya están en la tienda. Únete con tu cuenta de Google, instálalas gratis y cuéntanos qué te parecen. Tu opinión decide qué sale a la tienda.</p>
     <div class="repisa">
       <div class="iconos" id="repisa"></div>
       <div class="tabla"></div>
@@ -143,14 +148,14 @@ footer{color:var(--suave);font-size:14px;border-top:1px solid var(--linea)}
 <script>
 {
 const apps=[
- {g:'Juegos',n:'Diableros de la Central',i:'diableros',p:'com.ganddda.diableros',d:'¡Apártate o te llevan! Lleva la carga por la Central y junta a los 21 michis.'},
+ {g:'Juegos',n:'Diableros de la Central',i:'diableros',p:'com.ganddda.diableros',d:'¡Apártate o te llevan! Lleva la carga por la Central y junta a los 21 michis.',prod:true},
  {g:'Juegos',n:'Zzzás: ¡Mosquitazo!',i:'zzzas',p:'com.ganddda.zzzas',d:'¡Ese zumbido no te deja dormir! Mueve el teléfono, encuéntralo y… ¡Zzzás!'},
  {g:'Juegos',n:'¡Está antojándomeeeee!',i:'antojandome',p:'com.ganddda.esta_antojandome',d:'Arma antojos mexicanos capa por capa antes de que el antojo te gane.'},
- {g:'Juegos',n:'¡Michis Amasadores!',i:'michis',p:'com.ganddda.michis_amasadores',d:'Amasa con patitas de michi, esculpe figuras y colecciona 21 michis. ¡Prr prr!'},
+ {g:'Juegos',n:'¡Michis Amasadores!',i:'michis',p:'com.ganddda.michis_amasadores',d:'Amasa con patitas de michi, esculpe figuras y colecciona 21 michis. ¡Prr prr!',prod:true},
  {g:'Juegos',n:'Arrancones: La Herencia',i:'arrancones',p:'com.ganddda.arrancones',d:'Hereda un autolavado, arma tu nave y gana arrancones en calles legendarias.'},
  {g:'Juegos',n:'Universensualidad',i:'universensualidad',p:'com.ganddda.universensualidad',d:'Liga, estudia y sobrevive nueve semestres de uni. Solo para mayores de 18.'},
  {g:'Juegos',n:'Mariposa Monarca',i:'monarca',p:'com.ganddda.mariposa_monarca',d:'Vuela con Pápalo de Canadá a México: une flores y libera mariposas.'},
- {g:'Para ti',n:'Mi Café Dice',i:'cafe',p:'com.ganddda.micafedice',d:'Lee el fondo de tu taza de café y descubre tu horóscopo de cada día.'},
+ {g:'Para ti',n:'Mi Café Dice',i:'cafe',p:'com.ganddda.micafedice',d:'Lee el fondo de tu taza de café y descubre tu horóscopo de cada día.',prod:true},
  {g:'Para ti',n:'Mi Suerte Hoy',i:'suerte',p:'com.ganddda.misuertehoy',d:'Tu color, número y frase de la suerte de cada día.'},
  {g:'Para ti',n:'Tarot Español',i:'tarot',p:'com.ganddda.tarotespanol',d:'Lecturas con la baraja española de 40 cartas y el tarot. Pregunta y reflexiona.'},
  {g:'Para ti',n:'WeQ',i:'weq',p:'com.ganddda.weq',d:'Una mascota en tu pantalla que pregunta cómo estás y te acompaña en tus metas.'},
@@ -166,8 +171,11 @@ const id=a=>'app-'+a.i;
 document.getElementById('repisa').innerHTML=apps.map(a=>`<a href="#${id(a)}"><img src="img/${a.i}.png" alt="${esc(a.n)}"><small>${esc(a.n.split(':')[0])}</small></a>`).join('');
 const grupos=[...new Set(apps.map(a=>a.g))];
 const carta=a=>`<article class="carta" id="${id(a)}"><img src="img/${a.i}.png" alt=""><div><h3>${esc(a.n)}</h3><p>${esc(a.d)}</p></div>${a.pronto?'<div class="pronto">Muy pronto: todavía está en prueba interna. Te avisamos cuando abra.</div>':`<div class="acciones"><a class="btn lima" href="${prueba(a.p)}" target="_blank" rel="noopener">Unirme a la prueba</a><a class="btn borde" href="${tienda(a.p)}" target="_blank" rel="noopener">Abrir en Play</a></div>${a.nueva?'<div class="pronto">Recién llegada: si Play dice que aún no está disponible, vuelve a intentarlo en uno o dos días.</div>':''}`}</article>`;
-document.getElementById('catalogo').insertAdjacentHTML('beforeend',grupos.map(g=>`<div class="grupo">${esc(g)}</div><div class="cartas">${apps.filter(a=>a.g===g).map(carta).join('')}</div>`).join(''));
-const listas=apps.filter(a=>!a.pronto);
+const enPrueba=apps.filter(a=>!a.prod), enTienda=apps.filter(a=>a.prod);
+const cartaProd=a=>`<article class="carta prod" id="${id(a)}"><img src="img/${a.i}.png" alt=""><div><h3>${esc(a.n)}</h3><p>${esc(a.d)}</p></div><div class="acciones"><a class="btn lima" href="${tienda(a.p)}" target="_blank" rel="noopener">Descargar en Google Play</a></div><div class="listo">Ya está en la tienda para todos: descárgala y déjanos tu reseña.</div></article>`;
+document.getElementById('catalogo').insertAdjacentHTML('beforeend',[...new Set(enPrueba.map(a=>a.g))].map(g=>`<div class="grupo">${esc(g)}</div><div class="cartas">${enPrueba.filter(a=>a.g===g).map(carta).join('')}</div>`).join('')
+ +`<div class="division">Ya en la tienda · Gracias, testers</div><p class="division-nota">Estas ya pasaron la prueba y se descargan directo desde Google Play.</p><div class="cartas">${enTienda.map(cartaProd).join('')}</div>`);
+const listas=apps.filter(a=>!a.pronto&&!a.prod);
 const msj=`¡Hola! Te invito a probar las apps de Ganddda Studio antes de que salgan a la tienda 🙌
 
 1) Únete al grupo de testers (con la cuenta de Google de tu Play Store):
