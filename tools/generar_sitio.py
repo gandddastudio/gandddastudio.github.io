@@ -336,6 +336,9 @@ FUENTES = ("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700
            "&family=Syne:wght@700;800&display=swap")
 
 # Redes sociales (mismo usuario en todas). Para agregar otra, suma una tupla aquí.
+# Perfil de LinkedIn. Vacío = no aparece el botón; al poner la liga sale en Contacto y en los datos de Google.
+LINKEDIN = ""
+
 REDES = [
     ("Instagram", "https://www.instagram.com/gandddastudio/", "ig",
      '<rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/>'
@@ -364,11 +367,11 @@ def enlaces_redes(clase):
 
 UI = {
     "es": dict(home="index.html", support="soporte.html", pol_dir="privacidad",
-               nav_apps="Apps", nav_about="Acerca de", nav_support="Soporte", nav_tests="Zona de Pruebas", tests_cta="Entra a la Zona de Pruebas", tests_note="Prueba nuestras apps antes que nadie.", other="EN", other_lang="en",
+               nav_work="Proyectos", nav_contact="Contacto", nav_apps="Apps", nav_about="Sobre mí", nav_support="Soporte", nav_tests="Zona de Pruebas", tests_cta="Entra a la Zona de Pruebas", tests_note="Prueba nuestras apps antes que nadie.", other="EN", other_lang="en",
                skip="Saltar al contenido", sound="Sonido", made="Hecho en México", social="Redes sociales",
                desc="Ganddda Studio: apps y juegos divertidos para todos, hechos en México. Michis, mosquitos, suerte, tarot y más."),
     "en": dict(home="index.html", support="support.html", pol_dir="privacy",
-               nav_apps="Apps", nav_about="About", nav_support="Support", nav_tests="Beta Zone", tests_cta="Enter the Beta Zone", tests_note="Try our apps before anyone else (page in Spanish).", other="ES", other_lang="es",
+               nav_work="Work", nav_contact="Contact", nav_apps="Apps", nav_about="About", nav_support="Support", nav_tests="Beta Zone", tests_cta="Enter the Beta Zone", tests_note="Try our apps before anyone else (page in Spanish).", other="ES", other_lang="es",
                skip="Skip to content", sound="Sound", made="Made in Mexico", social="Social media",
                desc="Ganddda Studio: fun apps and games for everyone, made in Mexico. Cats, mosquitoes, luck, tarot and more."),
 }
@@ -426,16 +429,6 @@ def leer_catalogo():
 
 
 CATEGORIAS, CATALOGO = leer_catalogo()
-POLITICAS = {a["slug"]: a for a in APPS}
-for _app in CATALOGO:
-    if _app["id"] not in POLITICAS:
-        raise SystemExit(f"Falta la política de privacidad de «{_app['id']}» en la lista APPS de este script.")
-    if _app["category"] not in CATEGORIAS:
-        raise SystemExit(f"«{_app['id']}» usa la categoría «{_app['category']}», que no está en CATEGORIES.")
-    POLITICAS[_app["id"]]["nombre"] = _app["name"]
-APPS = [POLITICAS[a["id"]] for a in CATALOGO]
-
-
 # Apps que ya tienen su política de privacidad publicada pero todavía no salen en el catálogo
 # (la portada y la Zona de Pruebas). Llevan su nombre aquí y su ícono en «icono».
 SOLO_POLITICA = [
@@ -497,13 +490,32 @@ SOLO_POLITICA = [
          }}),
 ]
 
+POLITICAS = {a["slug"]: a for a in APPS + SOLO_POLITICA}
+for _app in CATALOGO:
+    if _app["id"] not in POLITICAS:
+        raise SystemExit(f"Falta la política de privacidad de «{_app['id']}» en APPS o SOLO_POLITICA de este script.")
+    if _app["category"] not in CATEGORIAS:
+        raise SystemExit(f"«{_app['id']}» usa la categoría «{_app['category']}», que no está en CATEGORIES.")
+    POLITICAS[_app["id"]]["nombre"] = _app["name"]
+APPS = [POLITICAS[a["id"]] for a in CATALOGO]
+SOLO_POLITICA = [a for a in SOLO_POLITICA if a["slug"] not in {x["id"] for x in CATALOGO}]
+PUBLICADAS = [a for a in CATALOGO if a["status"] != "soon"]
+
 
 def pagina(lang, titulo, cuerpo, prof, otro_href, inicio=False):
     u = UI[lang]
+    desc = INICIO[lang]["desc"] if inicio else u["desc"]
     base = "../" * prof
     home = base + ("" if lang == "es" else "en/") + u["home"]
     sup = base + ("" if lang == "es" else "en/") + u["support"]
     anc = "" if inicio else home
+    canonica = ""
+    if inicio:
+        es_url, en_url = f"{SITIO}/", f"{SITIO}/en/"
+        canonica = (f'<meta property="og:url" content="{es_url if lang == "es" else en_url}">\n'
+                    f'<link rel="canonical" href="{es_url if lang == "es" else en_url}">\n'
+                    f'<link rel="alternate" hreflang="es" href="{es_url}">\n'
+                    f'<link rel="alternate" hreflang="en" href="{en_url}">\n')
     if inicio:
         marca = ('<button class="wordmark" id="marca" type="button" aria-label="Ganddda Studio">'
                  '<span class="wm-g">Ganddda</span><span class="wm-s">Studio</span></button>')
@@ -522,13 +534,17 @@ def pagina(lang, titulo, cuerpo, prof, otro_href, inicio=False):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titulo}</title>
-<meta name="description" content="{u['desc']}">
+<meta name="description" content="{desc}">
 <meta name="theme-color" content="#0E0B1F">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{titulo}">
-<meta property="og:description" content="{u['desc']}">
-<meta property="og:image" content="{SITIO}/img/creador-og.jpg">
-<link rel="icon" href="{base}img/favicon.png">
+<meta property="og:description" content="{desc}">
+<meta property="og:site_name" content="Ganddda Studio">
+<meta property="og:image" content="{SITIO}/img/portafolio-{lang}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{canonica}<link rel="icon" href="{base}img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FUENTES}" rel="stylesheet">
@@ -539,7 +555,7 @@ def pagina(lang, titulo, cuerpo, prof, otro_href, inicio=False):
 <header class="top"><div class="wrap">
   {marca}
   <nav class="nav" aria-label="Ganddda Studio">
-    <a href="{anc}#apps">{u['nav_apps']}</a><a href="{anc}#acerca">{u['nav_about']}</a><a href="{sup}">{u['nav_support']}</a><a class="nav-pruebas" href="{base}pruebas/">{u['nav_tests']}</a>
+    <a href="{anc}#proyectos">{u['nav_work']}</a><a href="{anc}#apps">{u['nav_apps']}</a><a href="{anc}#acerca">{u['nav_about']}</a><a href="{sup}">{u['nav_support']}</a><a href="{base}pruebas/">{u['nav_tests']}</a><a class="nav-contacto" href="{anc}#contacto">{u['nav_contact']}</a>
     <a class="idioma" href="{otro_href}" hreflang="{u['other_lang']}" lang="{u['other_lang']}">{u['other']}</a>{sonido}
   </nav>
 </div></header>
@@ -558,48 +574,126 @@ def pagina(lang, titulo, cuerpo, prof, otro_href, inicio=False):
 
 INICIO = {
     "es": dict(
-        titulo="Ganddda Studio · Apps divertidas para todos",
-        kicker="estudio indie · hecho en México",
-        h1='Apps divertidas <span class="hl">para todos.</span>',
-        lead="Juegos, herramientas y un poquito de suerte. Hechas con cariño, en tres idiomas y sin cuentas obligatorias.",
-        stats=["<b>{n}</b> APPS", "<b>3</b> IDIOMAS", "<b>0</b> CUENTAS OBLIGATORIAS", "<b>∞</b> MICHIS"],
-        catalogo="Catálogo", filtrar="Filtrar por categoría",
+        titulo="«el Doctor» Molina · Desarrollador de apps y juegos | Ganddda Studio",
+        desc="Portafolio de «el Doctor» Molina, creador de Ganddda Studio: {pub} apps y juegos publicados en Google Play, del concepto a la tienda. Flutter, Kotlin y 3D propio, desde México.",
+        kicker="desarrollador independiente · México",
+        h1='Apps completas, de la idea a <span class="hl">Google Play.</span>',
+        lead="Soy «el Doctor» Molina. Vengo del software financiero y hoy creo apps y juegos en Ganddda Studio: concepto, diseño, código, pruebas y publicación.",
+        cta="Ver proyectos", cta2="Contacto",
+        stats=["<b>{pub}</b> apps en Google Play", "<b>{prox}</b> más en camino", "<b>3</b> idiomas: español, inglés y portugués"],
+        fotos=[("arrancones-inicio", "Arrancones: el autolavado y tus autos"),
+               ("me-graban-red-es", "¿Me Graban?: radar de la red Wi-Fi"),
+               ("diableros-carrera", "Diableros de la Central: carrera por los pasillos")],
+        proy_t="Proyectos destacados",
+        proy_p="Cuatro apps publicadas, el problema que resuelve cada una y lo que hubo que construir para lograrlo.",
+        reto="El reto", hice="La solución", play="Ver en Google Play",
+        proyectos=[
+            dict(id="me-graban", tipo="Seguridad personal", titulo="¿Me Graban?",
+                 lema="Ayuda a buscar cámaras ocultas en hoteles, rentas y probadores.",
+                 reto="Ningún sensor del teléfono detecta una cámara por sí solo, y una app así no debe prometer de más.",
+                 hice="Combina varias pistas: el reflejo del lente con la cámara y el flash, los aparatos de la red Wi-Fi, luz infrarroja, campo magnético y Bluetooth. Un detector nativo en Kotlin controla la exposición para que solo quede el brillo del lente. La app explica los límites de cada método.",
+                 tec=["Flutter", "Kotlin", "Camera2", "ONVIF y RTSP", "Bluetooth"],
+                 fotos=[("me-graban-red-es", "Escaneo de la red Wi-Fi con una probable cámara"), ("me-graban-cuarto-es", "Revisión guiada de una recámara")]),
+            dict(id="arrancones", tipo="Juego de autos", titulo="Arrancones: La Herencia",
+                 lema="Heredas un autolavado, armas tu auto y corres en calles legendarias.",
+                 reto="Lograr un barrio y autos en 3D que se personalizan pieza por pieza, sin usar un motor de videojuegos.",
+                 hice="Dibujo 3D propio en Dart, con autos modelados y procesados en Blender. La física de cada carrera es un simulador aparte del dibujo, y eso permite probar la dificultad y la economía del juego de forma automática.",
+                 tec=["Flutter", "Dart", "Blender", "Simulación", "Google Play Billing"],
+                 fotos=[("arrancones-inicio", "El autolavado visto desde arriba"), ("arrancones-taller", "El taller con las piezas y los riesgos del auto")]),
+            dict(id="silla-caliente", tipo="Desarrollo profesional", titulo="Mi Entrevista: Silla Caliente",
+                 lema="Ensaya una entrevista de trabajo en voz alta y recibe una calificación.",
+                 reto="Dar retroalimentación útil sobre una respuesta hablada sin guardar la voz de nadie.",
+                 hice="El entrevistador pregunta en voz alta, la app escucha y evalúa lógica, congruencia, resolución y seguridad en la voz. La evaluación se hace en el teléfono y las respuestas se guardan solo ahí.",
+                 tec=["Flutter", "Reconocimiento de voz", "Texto a voz", "Evaluación local"],
+                 fotos=[("silla-pregunta", "Una pregunta del entrevistador"), ("silla-resultado", "Reporte con la calificación por criterio")]),
+            dict(id="diableros", tipo="Juego de carreras", titulo="Diableros de la Central",
+                 lema="Lleva la carga por los pasillos de la Central y junta a los 21 michis.",
+                 reto="Que dos personas jueguen la misma carrera aunque no haya internet.",
+                 hice="Modo Versus que conecta dos teléfonos cercanos de forma directa. Además tiene clasificación y logros con Google Play Juegos, y ningún anuncio.",
+                 tec=["Flutter", "Kotlin", "Nearby Connections", "Google Play Juegos"],
+                 fotos=[("diableros-carrera", "Carrera con la carga en el diablito"), ("diableros-camion", "Descarga del camión en la bodega")]),
+        ],
+        met_t="Cómo trabajo",
+        met=[("Concepto", "Defino para quién es, qué resuelve y qué se queda fuera. Queda escrito antes de programar."),
+             ("Diseño", "Cada app tiene su propia identidad, textos claros y una explicación animada cuando hace falta."),
+             ("Código y pruebas", "Más de 200 pruebas automáticas entre las apps publicadas, y revisión de fluidez en teléfonos reales."),
+             ("Publicación", "Prueba cerrada con usuarios, ficha de la tienda, privacidad, cobros y mejoras después de salir.")],
+        herr_t="Herramientas",
+        herr=[("Apps", "Flutter, Dart, Kotlin"), ("Gráficos", "3D propio, Blender, animación"),
+              ("Negocio", "Google Play Billing, AdMob, Play Console"), ("Automatización", "Python, Google Apps Script")],
+        catalogo="Todas las apps", filtrar="Filtrar por categoría",
         alt="El creador de Ganddda Studio con un gato Maine Coon en brazos",
-        caption="// el Doctor Molina + michi",
-        kicker2="el creador", h2="Detrás de Ganddda",
-        kicker3="@gandddastudio", h3="Síguenos",
-        redes_txt="Adelantos, michis amasando y avisos de lanzamiento. Te esperamos en Instagram, TikTok, Facebook y YouTube.",
+        caption="el Doctor Molina + michi",
+        h2="Del software financiero a los videojuegos",
+        con_t="Hablemos",
+        con_p="Si algo de esto te interesó, un proyecto, una colaboración o solo una pregunta, escríbeme. También puedes probar lo que viene antes de que salga.",
+        con_mail="Escribir un correo", con_beta="Entrar a la Zona de Pruebas",
+        redes_txt="Adelantos y lanzamientos en @gandddastudio",
         bio=[
             "A los 16 años soñaba con ser programador y crear mis propios videojuegos. El camino dio una vuelta: primero aprendí arreglando <strong>software financiero</strong>, donde cada error cuesta dinero real y cada detalle importa.",
             "En el mundo profesional me conocen como <strong>«el Doctor» Molina</strong>; en los juegos, como <strong>Ganddda</strong>. Ganddda Studio junta las dos cosas: el oficio de quien arregla sistemas críticos y las ganas de aquel chavo de 16 de hacer <strong>apps divertidas para todos</strong>.",
         ],
-        ficha=[("alias.profesional", '<span class="str">"el Doctor" Molina</span>'),
-               ("gamertag", '<span class="str">"Ganddda"</span>'),
-               ("hecho.en", "México"),
-               ("sueño.desde", "los 16 años"),
-               ("apps", '{n} → ∞ <span class="cursor"></span>')],
     ),
     "en": dict(
-        titulo="Ganddda Studio · Fun apps for everyone",
-        kicker="indie studio · made in Mexico",
-        h1='Fun apps <span class="hl">for everyone.</span>',
-        lead="Games, tools and a little bit of luck. Made with care, in three languages, no sign-up required.",
-        stats=["<b>{n}</b> APPS", "<b>3</b> LANGUAGES", "<b>0</b> REQUIRED ACCOUNTS", "<b>∞</b> CATS"],
-        catalogo="Catalog", filtrar="Filter by category",
+        titulo="“the Doctor” Molina · App and game developer | Ganddda Studio",
+        desc="Portfolio of “the Doctor” Molina, creator of Ganddda Studio: {pub} apps and games live on Google Play, from concept to store. Flutter, Kotlin and custom 3D, made in Mexico.",
+        kicker="independent developer · Mexico",
+        h1='Complete apps, from idea to <span class="hl">Google Play.</span>',
+        lead="I'm “the Doctor” Molina. I come from financial software, and today I build apps and games at Ganddda Studio: concept, design, code, testing and release.",
+        cta="See the work", cta2="Contact",
+        stats=["<b>{pub}</b> apps on Google Play", "<b>{prox}</b> more on the way", "<b>3</b> languages: Spanish, English and Portuguese"],
+        fotos=[("arrancones-inicio", "Arrancones: the car wash and your cars"),
+               ("me-graban-red-en", "Am I on Camera?: Wi-Fi network radar"),
+               ("diableros-carrera", "Diableros de la Central: racing through the aisles")],
+        proy_t="Selected work",
+        proy_p="Four published apps, the problem behind each one and what it took to build it.",
+        reto="The challenge", hice="The solution", play="View on Google Play",
+        proyectos=[
+            dict(id="me-graban", tipo="Personal safety", titulo="Am I on Camera?",
+                 lema="Helps you look for hidden cameras in hotels, rentals and fitting rooms.",
+                 reto="No phone sensor can detect a camera on its own, and an app like this must not overpromise.",
+                 hice="It combines several clues: lens glint using the camera and flash, devices on the Wi-Fi network, infrared light, magnetic field and Bluetooth. A native Kotlin detector controls exposure so only the lens glint remains. The app explains the limits of each method.",
+                 tec=["Flutter", "Kotlin", "Camera2", "ONVIF & RTSP", "Bluetooth"],
+                 fotos=[("me-graban-red-en", "Wi-Fi scan showing one likely camera"), ("me-graban-cuarto-en", "Guided check of a bedroom")]),
+            dict(id="arrancones", tipo="Racing game", titulo="Arrancones: La Herencia",
+                 lema="Inherit a car wash, build your car and race on legendary streets.",
+                 reto="Creating a 3D neighborhood and cars you can customize part by part, without a game engine.",
+                 hice="Custom 3D drawing in Dart, with cars modeled and processed in Blender. Race physics run in a simulator separate from the graphics, so difficulty and the in-game economy can be tested automatically.",
+                 tec=["Flutter", "Dart", "Blender", "Simulation", "Google Play Billing"],
+                 fotos=[("arrancones-inicio", "The car wash seen from above"), ("arrancones-taller", "The garage with parts and risks for the car")]),
+            dict(id="silla-caliente", tipo="Career development", titulo="Hot Seat: Interview Practice",
+                 lema="Rehearse a job interview out loud and get a score.",
+                 reto="Giving useful feedback on a spoken answer without storing anyone's voice.",
+                 hice="The interviewer asks out loud; the app listens and scores logic, consistency, resolution and vocal confidence. Scoring happens on the phone, and answers are stored only there.",
+                 tec=["Flutter", "Speech recognition", "Text to speech", "On-device scoring"],
+                 fotos=[("silla-pregunta", "A question from the interviewer, in Spanish"), ("silla-resultado", "Report with a score for each criterion, in Spanish")]),
+            dict(id="diableros", tipo="Racing game", titulo="Diableros de la Central",
+                 lema="Haul cargo through Mexico City's wholesale market and collect 21 cats.",
+                 reto="Letting two people play the same race even with no internet.",
+                 hice="A Versus mode that connects two nearby phones directly. It also has leaderboards and achievements through Google Play Games, and no ads.",
+                 tec=["Flutter", "Kotlin", "Nearby Connections", "Google Play Games"],
+                 fotos=[("diableros-carrera", "Racing with cargo on the hand truck"), ("diableros-camion", "Unloading the truck at the warehouse")]),
+        ],
+        met_t="How I work",
+        met=[("Concept", "I define who it is for, what it solves and what stays out. It is written down before any code."),
+             ("Design", "Each app has its own identity, clear copy and an animated walkthrough when it needs one."),
+             ("Code and testing", "More than 200 automated tests across the published apps, plus smoothness checks on real phones."),
+             ("Release", "Closed testing with users, store listing, privacy, payments and improvements after launch.")],
+        herr_t="Tools",
+        herr=[("Apps", "Flutter, Dart, Kotlin"), ("Graphics", "Custom 3D, Blender, animation"),
+              ("Business", "Google Play Billing, AdMob, Play Console"), ("Automation", "Python, Google Apps Script")],
+        catalogo="All apps", filtrar="Filter by category",
         alt="The creator of Ganddda Studio holding a Maine Coon cat",
-        caption="// Doctor Molina + cat",
-        kicker2="the creator", h2="Behind Ganddda",
-        kicker3="@gandddastudio", h3="Follow us",
-        redes_txt="Sneak peeks, kneading cats and launch news. Find us on Instagram, TikTok, Facebook and YouTube.",
+        caption="the Doctor Molina + cat",
+        h2="From financial software to video games",
+        con_t="Let's talk",
+        con_p="If something here caught your eye, whether a project, a collaboration or just a question, write to me. You can also try what's coming before it launches.",
+        con_mail="Send an email", con_beta="Enter the Beta Zone",
+        redes_txt="Sneak peeks and launches at @gandddastudio",
         bio=[
             "At 16 I dreamed of becoming a programmer and making my own video games. The road took a detour: I first learned by fixing <strong>financial software</strong>, where every bug costs real money and every detail matters.",
             "Professionally I'm known as <strong>“the Doctor” Molina</strong>; in games, as <strong>Ganddda</strong>. Ganddda Studio brings both together: the craft of someone who fixes critical systems and that 16-year-old's drive to make <strong>fun apps for everyone</strong>.",
         ],
-        ficha=[("alias.professional", '<span class="str">"the Doctor" Molina</span>'),
-               ("gamertag", '<span class="str">"Ganddda"</span>'),
-               ("made.in", "Mexico"),
-               ("dreaming.since", "age 16"),
-               ("apps", '{n} → ∞ <span class="cursor"></span>')],
     ),
 }
 
@@ -627,24 +721,66 @@ def generar(lang):
     t, u, h = T[lang], UI[lang], INICIO[lang]
     pre = RAIZ if lang == "es" else RAIZ / "en"
     prof0 = 0 if lang == "es" else 1
-    n = len(CATALOGO)
 
     # Inicio
+    pub, prox = len(PUBLICADAS), len(CATALOGO) - len(PUBLICADAS)
+    h["desc"] = h["desc"].format(pub=pub)
     sin_js = "\n".join(
         f'    <li><a href="{u["pol_dir"]}/{a["id"]}.html">{a["name"][lang]}</a> · {a["tagline"][lang]}</li>'
         for a in CATALOGO)
-    stats = "".join(f"<li>{s.format(n=n)}</li>" for s in h["stats"])
+    stats = "".join(f"<li>{s.format(pub=pub, prox=prox)}</li>" for s in h["stats"])
     bio = "\n".join(f"      <p>{p}</p>" for p in h["bio"])
-    ficha = "\n".join(f"        <div><dt>{k}</dt><dd>{v.format(n=n)}</dd></div>" for k, v in h["ficha"])
     img = "../img" if lang == "en" else "img"
     base_pruebas = "../" if lang == "en" else ""
+    con_id = {a["id"]: a for a in CATALOGO}
+
+    def tel(foto, extra=""):
+        nombre, alt = foto
+        ancho, alto = Image.open(RAIZ / "img" / "proyectos" / f"{nombre}.webp").size
+        return f'<span class="tel"><img src="{img}/proyectos/{nombre}.webp" alt="{alt}" width="{ancho}" height="{alto}"{extra}></span>'
+
+    proyectos = "\n".join(f"""  <article class="caso" style="--accent:{con_id[c['id']]['accent']}">
+    <div class="caso-txt">
+      <p class="caso-tipo"><img src="{img}/{c['id']}.png" alt="" width="44" height="44" loading="lazy">{c['tipo']}</p>
+      <h3>{c['titulo']}</h3>
+      <p class="caso-lema">{c['lema']}</p>
+      <h4>{h['reto']}</h4><p>{c['reto']}</p>
+      <h4>{h['hice']}</h4><p>{c['hice']}</p>
+      <ul class="tec">{"".join(f"<li>{x}</li>" for x in c['tec'])}</ul>
+      <a class="btn" href="https://play.google.com/store/apps/details?id={con_id[c['id']]['playId']}" target="_blank" rel="noopener" aria-label="{h['play']}: {c['titulo']}">{h['play']}</a>
+    </div>
+    <div class="caso-fotos">{"".join(tel(f, ' loading="lazy"') for f in c['fotos'])}</div>
+  </article>""" for c in h["proyectos"])
+    metodo = "".join(f"<li><h3>{a}</h3><p>{b}</p></li>" for a, b in h["met"])
+    herr = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in h["herr"])
+    linkedin = (f'<a class="btn-borde" href="{LINKEDIN}" target="_blank" rel="noopener me">LinkedIn</a>' if LINKEDIN else "")
+    datos = json.dumps({
+        "@context": "https://schema.org", "@type": "Organization", "name": "Ganddda Studio", "url": f"{SITIO}/",
+        "email": CONTACTO, "logo": f"{SITIO}/img/creador-og.jpg", "description": h["desc"],
+        "founder": {"@type": "Person", "name": "«el Doctor» Molina", "alternateName": "Ganddda",
+                    "jobTitle": "Desarrollador de apps y juegos" if lang == "es" else "App and game developer",
+                    **({"sameAs": [LINKEDIN]} if LINKEDIN else {})},
+        "sameAs": [r[1] for r in REDES]}, ensure_ascii=False)
     cuerpo = f"""<section class="hero wrap">
-  <p class="kicker mono">{h['kicker']}</p>
-  <h1>{h['h1']}</h1>
-  <p class="lead">{h['lead']}</p>
-  <ul class="stats mono">{stats}</ul>
-  <p class="cta-pruebas"><a class="btn-pruebas" href="{base_pruebas}pruebas/">{UI[lang]['tests_cta']}</a><span>{UI[lang]['tests_note']}</span></p>
+  <div class="hero-txt">
+    <p class="kicker">{h['kicker']}</p>
+    <h1>{h['h1']}</h1>
+    <p class="lead">{h['lead']}</p>
+    <p class="hero-cta"><a class="btn-lima" href="#proyectos">{h['cta']}</a><a class="btn-borde" href="#contacto">{h['cta2']}</a></p>
+    <ul class="datos">{stats}</ul>
+  </div>
+  <div class="hero-fotos">{"".join(tel(f) for f in h['fotos'])}</div>
 </section>
+<section class="proyectos wrap" id="proyectos" aria-labelledby="t-proy">
+  <div class="intro"><h2 id="t-proy">{h['proy_t']}</h2><p>{h['proy_p']}</p></div>
+{proyectos}
+</section>
+<section class="metodo" id="metodo" aria-labelledby="t-met"><div class="wrap">
+  <h2 id="t-met">{h['met_t']}</h2>
+  <ol class="pasos">{metodo}</ol>
+  <h3 class="herr-t">{h['herr_t']}</h3>
+  <dl class="herr">{herr}</dl>
+</div></section>
 <section class="catalogo wrap" id="apps" aria-labelledby="t-apps">
   <div class="barra">
     <h2 id="t-apps">{h['catalogo']}</h2>
@@ -662,22 +798,20 @@ def generar(lang):
       <figcaption>{h['caption']}</figcaption>
     </figure>
     <div>
-      <p class="kicker mono">{h['kicker2']}</p>
       <h2 id="t-acerca">{h['h2']}</h2>
 {bio}
-      <dl class="ficha">
-{ficha}
-      </dl>
     </div>
   </div>
 </section>
-<section class="siguenos wrap" id="redes" aria-labelledby="t-redes">
-  <p class="kicker mono">{h['kicker3']}</p>
-  <h2 id="t-redes">{h['h3']}</h2>
-  <p>{h['redes_txt']}</p>
+<section class="contacto wrap" id="contacto" aria-labelledby="t-con">
+  <h2 id="t-con">{h['con_t']}</h2>
+  <p>{h['con_p']}</p>
+  <p class="hero-cta"><a class="btn-lima" href="mailto:{CONTACTO}">{h['con_mail']}</a>{linkedin}<a class="btn-borde" href="{base_pruebas}pruebas/">{h['con_beta']}</a></p>
+  <p class="correo-txt">{CONTACTO}</p>
+  <p class="redes-txt">{h['redes_txt']}</p>
   <div class="redes">{enlaces_redes("red")}</div>
 </section>
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"Ganddda Studio","url":"{SITIO}/","email":"{CONTACTO}","sameAs":[{",".join('"' + r[1] + '"' for r in REDES)}]}}</script>"""
+<script type="application/ld+json">{datos}</script>"""
     otro = "en/index.html" if lang == "es" else "../index.html"
     escribir(pre / "index.html", pagina(lang, h["titulo"], cuerpo, prof0, otro, inicio=True))
 

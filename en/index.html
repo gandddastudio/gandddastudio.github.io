@@ -3,13 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ganddda Studio · Fun apps for everyone</title>
-<meta name="description" content="Ganddda Studio: fun apps and games for everyone, made in Mexico. Cats, mosquitoes, luck, tarot and more.">
+<title>“the Doctor” Molina · App and game developer | Ganddda Studio</title>
+<meta name="description" content="Portfolio of “the Doctor” Molina, creator of Ganddda Studio: 7 apps and games live on Google Play, from concept to store. Flutter, Kotlin and custom 3D, made in Mexico.">
 <meta name="theme-color" content="#0E0B1F">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Ganddda Studio · Fun apps for everyone">
-<meta property="og:description" content="Ganddda Studio: fun apps and games for everyone, made in Mexico. Cats, mosquitoes, luck, tarot and more.">
-<meta property="og:image" content="https://gandddastudio.github.io/img/creador-og.jpg">
+<meta property="og:title" content="“the Doctor” Molina · App and game developer | Ganddda Studio">
+<meta property="og:description" content="Portfolio of “the Doctor” Molina, creator of Ganddda Studio: 7 apps and games live on Google Play, from concept to store. Flutter, Kotlin and custom 3D, made in Mexico.">
+<meta property="og:site_name" content="Ganddda Studio">
+<meta property="og:image" content="https://gandddastudio.github.io/img/portafolio-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://gandddastudio.github.io/en/">
+<link rel="canonical" href="https://gandddastudio.github.io/en/">
+<link rel="alternate" hreflang="es" href="https://gandddastudio.github.io/">
+<link rel="alternate" hreflang="en" href="https://gandddastudio.github.io/en/">
 <link rel="icon" href="../img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,37 +30,98 @@
 <header class="top"><div class="wrap">
   <button class="wordmark" id="marca" type="button" aria-label="Ganddda Studio"><span class="wm-g">Ganddda</span><span class="wm-s">Studio</span></button>
   <nav class="nav" aria-label="Ganddda Studio">
-    <a href="#apps">Apps</a><a href="#acerca">About</a><a href="../en/support.html">Support</a><a class="nav-pruebas" href="../pruebas/">Beta Zone</a>
+    <a href="#proyectos">Work</a><a href="#apps">Apps</a><a href="#acerca">About</a><a href="../en/support.html">Support</a><a href="../pruebas/">Beta Zone</a><a class="nav-contacto" href="#contacto">Contact</a>
     <a class="idioma" href="../index.html" hreflang="es" lang="es">ES</a><button class="sonido" id="sonido" type="button" aria-pressed="false" aria-label="Sound">🔇</button>
   </nav>
 </div></header>
 <main id="contenido">
 <section class="hero wrap">
-  <p class="kicker mono">indie studio · made in Mexico</p>
-  <h1>Fun apps <span class="hl">for everyone.</span></h1>
-  <p class="lead">Games, tools and a little bit of luck. Made with care, in three languages, no sign-up required.</p>
-  <ul class="stats mono"><li><b>13</b> APPS</li><li><b>3</b> LANGUAGES</li><li><b>0</b> REQUIRED ACCOUNTS</li><li><b>∞</b> CATS</li></ul>
-  <p class="cta-pruebas"><a class="btn-pruebas" href="../pruebas/">Enter the Beta Zone</a><span>Try our apps before anyone else (page in Spanish).</span></p>
+  <div class="hero-txt">
+    <p class="kicker">independent developer · Mexico</p>
+    <h1>Complete apps, from idea to <span class="hl">Google Play.</span></h1>
+    <p class="lead">I'm “the Doctor” Molina. I come from financial software, and today I build apps and games at Ganddda Studio: concept, design, code, testing and release.</p>
+    <p class="hero-cta"><a class="btn-lima" href="#proyectos">See the work</a><a class="btn-borde" href="#contacto">Contact</a></p>
+    <ul class="datos"><li><b>7</b> apps on Google Play</li><li><b>7</b> more on the way</li><li><b>3</b> languages: Spanish, English and Portuguese</li></ul>
+  </div>
+  <div class="hero-fotos"><span class="tel"><img src="../img/proyectos/arrancones-inicio.webp" alt="Arrancones: the car wash and your cars" width="540" height="1068"></span><span class="tel"><img src="../img/proyectos/me-graban-red-en.webp" alt="Am I on Camera?: Wi-Fi network radar" width="540" height="1140"></span><span class="tel"><img src="../img/proyectos/diableros-carrera.webp" alt="Diableros de la Central: racing through the aisles" width="540" height="1140"></span></div>
 </section>
+<section class="proyectos wrap" id="proyectos" aria-labelledby="t-proy">
+  <div class="intro"><h2 id="t-proy">Selected work</h2><p>Four published apps, the problem behind each one and what it took to build it.</p></div>
+  <article class="caso" style="--accent:#3EF0C1">
+    <div class="caso-txt">
+      <p class="caso-tipo"><img src="../img/me-graban.png" alt="" width="44" height="44" loading="lazy">Personal safety</p>
+      <h3>Am I on Camera?</h3>
+      <p class="caso-lema">Helps you look for hidden cameras in hotels, rentals and fitting rooms.</p>
+      <h4>The challenge</h4><p>No phone sensor can detect a camera on its own, and an app like this must not overpromise.</p>
+      <h4>The solution</h4><p>It combines several clues: lens glint using the camera and flash, devices on the Wi-Fi network, infrared light, magnetic field and Bluetooth. A native Kotlin detector controls exposure so only the lens glint remains. The app explains the limits of each method.</p>
+      <ul class="tec"><li>Flutter</li><li>Kotlin</li><li>Camera2</li><li>ONVIF & RTSP</li><li>Bluetooth</li></ul>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.ganddda.me_graban" target="_blank" rel="noopener" aria-label="View on Google Play: Am I on Camera?">View on Google Play</a>
+    </div>
+    <div class="caso-fotos"><span class="tel"><img src="../img/proyectos/me-graban-red-en.webp" alt="Wi-Fi scan showing one likely camera" width="540" height="1140" loading="lazy"></span><span class="tel"><img src="../img/proyectos/me-graban-cuarto-en.webp" alt="Guided check of a bedroom" width="540" height="1140" loading="lazy"></span></div>
+  </article>
+  <article class="caso" style="--accent:#FF9A3D">
+    <div class="caso-txt">
+      <p class="caso-tipo"><img src="../img/arrancones.png" alt="" width="44" height="44" loading="lazy">Racing game</p>
+      <h3>Arrancones: La Herencia</h3>
+      <p class="caso-lema">Inherit a car wash, build your car and race on legendary streets.</p>
+      <h4>The challenge</h4><p>Creating a 3D neighborhood and cars you can customize part by part, without a game engine.</p>
+      <h4>The solution</h4><p>Custom 3D drawing in Dart, with cars modeled and processed in Blender. Race physics run in a simulator separate from the graphics, so difficulty and the in-game economy can be tested automatically.</p>
+      <ul class="tec"><li>Flutter</li><li>Dart</li><li>Blender</li><li>Simulation</li><li>Google Play Billing</li></ul>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.ganddda.arrancones" target="_blank" rel="noopener" aria-label="View on Google Play: Arrancones: La Herencia">View on Google Play</a>
+    </div>
+    <div class="caso-fotos"><span class="tel"><img src="../img/proyectos/arrancones-inicio.webp" alt="The car wash seen from above" width="540" height="1068" loading="lazy"></span><span class="tel"><img src="../img/proyectos/arrancones-taller.webp" alt="The garage with parts and risks for the car" width="540" height="1068" loading="lazy"></span></div>
+  </article>
+  <article class="caso" style="--accent:#FF6A3D">
+    <div class="caso-txt">
+      <p class="caso-tipo"><img src="../img/silla-caliente.png" alt="" width="44" height="44" loading="lazy">Career development</p>
+      <h3>Hot Seat: Interview Practice</h3>
+      <p class="caso-lema">Rehearse a job interview out loud and get a score.</p>
+      <h4>The challenge</h4><p>Giving useful feedback on a spoken answer without storing anyone's voice.</p>
+      <h4>The solution</h4><p>The interviewer asks out loud; the app listens and scores logic, consistency, resolution and vocal confidence. Scoring happens on the phone, and answers are stored only there.</p>
+      <ul class="tec"><li>Flutter</li><li>Speech recognition</li><li>Text to speech</li><li>On-device scoring</li></ul>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.ganddda.sillacaliente" target="_blank" rel="noopener" aria-label="View on Google Play: Hot Seat: Interview Practice">View on Google Play</a>
+    </div>
+    <div class="caso-fotos"><span class="tel"><img src="../img/proyectos/silla-pregunta.webp" alt="A question from the interviewer, in Spanish" width="540" height="1140" loading="lazy"></span><span class="tel"><img src="../img/proyectos/silla-resultado.webp" alt="Report with a score for each criterion, in Spanish" width="540" height="1140" loading="lazy"></span></div>
+  </article>
+  <article class="caso" style="--accent:#FF4D4D">
+    <div class="caso-txt">
+      <p class="caso-tipo"><img src="../img/diableros.png" alt="" width="44" height="44" loading="lazy">Racing game</p>
+      <h3>Diableros de la Central</h3>
+      <p class="caso-lema">Haul cargo through Mexico City's wholesale market and collect 21 cats.</p>
+      <h4>The challenge</h4><p>Letting two people play the same race even with no internet.</p>
+      <h4>The solution</h4><p>A Versus mode that connects two nearby phones directly. It also has leaderboards and achievements through Google Play Games, and no ads.</p>
+      <ul class="tec"><li>Flutter</li><li>Kotlin</li><li>Nearby Connections</li><li>Google Play Games</li></ul>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.ganddda.diableros" target="_blank" rel="noopener" aria-label="View on Google Play: Diableros de la Central">View on Google Play</a>
+    </div>
+    <div class="caso-fotos"><span class="tel"><img src="../img/proyectos/diableros-carrera.webp" alt="Racing with cargo on the hand truck" width="540" height="1140" loading="lazy"></span><span class="tel"><img src="../img/proyectos/diableros-camion.webp" alt="Unloading the truck at the warehouse" width="540" height="1140" loading="lazy"></span></div>
+  </article>
+</section>
+<section class="metodo" id="metodo" aria-labelledby="t-met"><div class="wrap">
+  <h2 id="t-met">How I work</h2>
+  <ol class="pasos"><li><h3>Concept</h3><p>I define who it is for, what it solves and what stays out. It is written down before any code.</p></li><li><h3>Design</h3><p>Each app has its own identity, clear copy and an animated walkthrough when it needs one.</p></li><li><h3>Code and testing</h3><p>More than 200 automated tests across the published apps, plus smoothness checks on real phones.</p></li><li><h3>Release</h3><p>Closed testing with users, store listing, privacy, payments and improvements after launch.</p></li></ol>
+  <h3 class="herr-t">Tools</h3>
+  <dl class="herr"><div><dt>Apps</dt><dd>Flutter, Dart, Kotlin</dd></div><div><dt>Graphics</dt><dd>Custom 3D, Blender, animation</dd></div><div><dt>Business</dt><dd>Google Play Billing, AdMob, Play Console</dd></div><div><dt>Automation</dt><dd>Python, Google Apps Script</dd></div></dl>
+</div></section>
 <section class="catalogo wrap" id="apps" aria-labelledby="t-apps">
   <div class="barra">
-    <h2 id="t-apps">Catalog</h2>
+    <h2 id="t-apps">All apps</h2>
     <div class="filtros" id="filtros" role="group" aria-label="Filter by category"></div>
   </div>
   <ul class="bento" id="bento"></ul>
   <noscript><ul class="lista-simple">
     <li><a href="privacy/michis-amasadores.html">Kneady Cats!</a> · Knead, sculpt and collect cats. Every shape you nail is a new cat.</li>
+    <li><a href="privacy/arrancones.html">Arrancones: La Herencia</a> · Inherit a car wash, build your ride and win drag races on legendary streets.</li>
+    <li><a href="privacy/me-graban.html">Am I on Camera?</a> · Helps you look for hidden cameras in your room: lens glint, Wi-Fi scan and more.</li>
+    <li><a href="privacy/silla-caliente.html">Hot Seat: Interview Practice</a> · Practice your job interview out loud.</li>
+    <li><a href="privacy/mi-suerte-hoy.html">My Luck Today</a> · Your lucky color, number and phrase, every day.</li>
+    <li><a href="privacy/mi-cafe-dice.html">My Coffee Says</a> · Read the bottom of your cup and your daily horoscope.</li>
+    <li><a href="privacy/diableros.html">Diableros de la Central</a> · Step right up, friend!</li>
     <li><a href="privacy/mariposa-monarca.html">Monarch Butterfly</a> · Fly with Pápalo from Canada to Mexico's forests: match flowers, free butterflies and bring the sanctuary back.</li>
     <li><a href="privacy/weq.html">WeQ</a> · A pet that lives on your screen, asks how you feel and walks with you toward your goals.</li>
     <li><a href="privacy/zzzas.html">Zzzap! Mosquito Smash</a> · Hunt mosquitoes by moving your phone. Four modes, four weapons, zero mercy.</li>
     <li><a href="privacy/esta-antojandome.html">¡Está antojándomeeeee!</a> · Build Mexican street-food cravings layer by layer before the craving wins.</li>
-    <li><a href="privacy/mi-cafe-dice.html">My Coffee Says</a> · Read the bottom of your cup and your daily horoscope.</li>
-    <li><a href="privacy/mi-suerte-hoy.html">My Luck Today</a> · Your lucky color, number and phrase, every day.</li>
-    <li><a href="privacy/tarot-espanol.html">Spanish Tarot</a> · Readings with the 40-card Spanish deck.</li>
-    <li><a href="privacy/silla-caliente.html">Hot Seat: Interview Practice</a> · Practice your job interview out loud.</li>
     <li><a href="privacy/umbral.html">Umbral</a> · Paranormal monitor: camera, EMF, knocks, sound and EVP in one log. It records what the sensors can measure.</li>
-    <li><a href="privacy/me-graban.html">Am I on Camera?</a> · Helps you look for hidden cameras in your room: lens glint, Wi-Fi scan and more.</li>
-    <li><a href="privacy/diableros.html">Diableros de la Central</a> · Step right up, friend!</li>
+    <li><a href="privacy/tarot-espanol.html">Spanish Tarot</a> · Readings with the 40-card Spanish deck.</li>
     <li><a href="privacy/letrero-neon.html">Neon LED Sign</a> · Type a message and show it big, with a neon or LED glow and dancing letters.</li>
   </ul></noscript>
 </section>
@@ -60,30 +129,24 @@
   <div class="wrap grid">
     <figure class="retrato">
       <img src="../img/creador.webp" alt="The creator of Ganddda Studio holding a Maine Coon cat" width="760" height="760" loading="lazy">
-      <figcaption>// Doctor Molina + cat</figcaption>
+      <figcaption>the Doctor Molina + cat</figcaption>
     </figure>
     <div>
-      <p class="kicker mono">the creator</p>
-      <h2 id="t-acerca">Behind Ganddda</h2>
+      <h2 id="t-acerca">From financial software to video games</h2>
       <p>At 16 I dreamed of becoming a programmer and making my own video games. The road took a detour: I first learned by fixing <strong>financial software</strong>, where every bug costs real money and every detail matters.</p>
       <p>Professionally I'm known as <strong>“the Doctor” Molina</strong>; in games, as <strong>Ganddda</strong>. Ganddda Studio brings both together: the craft of someone who fixes critical systems and that 16-year-old's drive to make <strong>fun apps for everyone</strong>.</p>
-      <dl class="ficha">
-        <div><dt>alias.professional</dt><dd><span class="str">"the Doctor" Molina</span></dd></div>
-        <div><dt>gamertag</dt><dd><span class="str">"Ganddda"</span></dd></div>
-        <div><dt>made.in</dt><dd>Mexico</dd></div>
-        <div><dt>dreaming.since</dt><dd>age 16</dd></div>
-        <div><dt>apps</dt><dd>13 → ∞ <span class="cursor"></span></dd></div>
-      </dl>
     </div>
   </div>
 </section>
-<section class="siguenos wrap" id="redes" aria-labelledby="t-redes">
-  <p class="kicker mono">@gandddastudio</p>
-  <h2 id="t-redes">Follow us</h2>
-  <p>Sneak peeks, kneading cats and launch news. Find us on Instagram, TikTok, Facebook and YouTube.</p>
+<section class="contacto wrap" id="contacto" aria-labelledby="t-con">
+  <h2 id="t-con">Let's talk</h2>
+  <p>If something here caught your eye, whether a project, a collaboration or just a question, write to me. You can also try what's coming before it launches.</p>
+  <p class="hero-cta"><a class="btn-lima" href="mailto:gandddastudio@gmail.com">Send an email</a><a class="btn-borde" href="../pruebas/">Enter the Beta Zone</a></p>
+  <p class="correo-txt">gandddastudio@gmail.com</p>
+  <p class="redes-txt">Sneak peeks and launches at @gandddastudio</p>
   <div class="redes"><a class="red red-ig" href="https://www.instagram.com/gandddastudio/" target="_blank" rel="noopener me" aria-label="Instagram @gandddastudio"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><span>Instagram</span></a><a class="red red-tt" href="https://www.tiktok.com/@gandddastudio" target="_blank" rel="noopener me" aria-label="TikTok @gandddastudio"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14 3h3.2c.3 2.3 1.8 3.9 4 4.1v3.2c-1.5 0-2.9-.4-4-1.2v6.4A5.6 5.6 0 1 1 11.6 10v3.3a2.4 2.4 0 1 0 2.4 2.3z" fill="currentColor"/></svg><span>TikTok</span></a><a class="red red-fb" href="https://www.facebook.com/gandddastudio" target="_blank" rel="noopener me" aria-label="Facebook @gandddastudio"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M13.2 21v-6.6h2.3l.4-2.8h-2.7V9.9c0-.8.3-1.4 1.4-1.4H16V6.1c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5v2.1H8.4v2.8h2.2V21z" fill="var(--noche)"/></svg><span>Facebook</span></a><a class="red red-yt" href="https://www.youtube.com/@gandddastudio" target="_blank" rel="noopener me" aria-label="YouTube @gandddastudio"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4.5" fill="currentColor"/><path d="M10 9l5.2 3L10 15z" fill="var(--noche)"/></svg><span>YouTube</span></a></div>
 </section>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Ganddda Studio","url":"https://gandddastudio.github.io/","email":"gandddastudio@gmail.com","sameAs":["https://www.instagram.com/gandddastudio/","https://www.tiktok.com/@gandddastudio","https://www.facebook.com/gandddastudio","https://www.youtube.com/@gandddastudio"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Ganddda Studio", "url": "https://gandddastudio.github.io/", "email": "gandddastudio@gmail.com", "logo": "https://gandddastudio.github.io/img/creador-og.jpg", "description": "Portfolio of “the Doctor” Molina, creator of Ganddda Studio: 7 apps and games live on Google Play, from concept to store. Flutter, Kotlin and custom 3D, made in Mexico.", "founder": {"@type": "Person", "name": "«el Doctor» Molina", "alternateName": "Ganddda", "jobTitle": "App and game developer"}, "sameAs": ["https://www.instagram.com/gandddastudio/", "https://www.tiktok.com/@gandddastudio", "https://www.facebook.com/gandddastudio", "https://www.youtube.com/@gandddastudio"]}</script>
 </main>
 <footer class="pie"><div class="wrap">
   <span>© 2026 Ganddda Studio · Made in Mexico</span>

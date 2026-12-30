@@ -7,14 +7,14 @@ const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const T = {
   es: {
-    todas: "Todas", soon: "PRÓXIMAMENTE", new: "NUEVO", live: "EN PLAY",
+    todas: "Todas", soon: "PRÓXIMAMENTE", new: "NUEVA EN PLAY", live: "EN PLAY",
     play: "Disponible en Google Play", pronto: "Próximamente en Google Play", privacidad: "Privacidad",
     privDir: "privacidad", acercaT: "¿Quién está detrás?", acercaP: "Un programador, un sueño de los 16 y muchos michis.",
     acercaF: "CONOCE AL CREADOR →", masT: "Siguiente app", masP: "Ya se está cocinando algo. ¿Qué crees que será?",
     trueno: "⚡ ¡Invocaste el trueno de Ganddda!", sonidoOn: "Sonido activado", sonidoOff: "Sonido desactivado",
   },
   en: {
-    todas: "All", soon: "COMING SOON", new: "NEW", live: "ON PLAY",
+    todas: "All", soon: "COMING SOON", new: "NEW ON PLAY", live: "ON PLAY",
     play: "Get it on Google Play", pronto: "Coming soon to Google Play", privacidad: "Privacy",
     privDir: "en/privacy", acercaT: "Who's behind it?", acercaP: "A programmer, a dream from age 16 and lots of cats.",
     acercaF: "MEET THE CREATOR →", masT: "Next app", masP: "Something is already cooking. Any guesses?",
