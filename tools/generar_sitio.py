@@ -13,6 +13,8 @@ import re
 from pathlib import Path
 from PIL import Image
 
+from pruebas_en import generar_beta
+
 RAIZ = Path(__file__).resolve().parent.parent
 APPS_DIR = RAIZ.parent
 
@@ -555,7 +557,7 @@ def pagina(lang, titulo, cuerpo, prof, otro_href, inicio=False):
 <header class="top"><div class="wrap">
   {marca}
   <nav class="nav" aria-label="Ganddda Studio">
-    <a href="{anc}#proyectos">{u['nav_work']}</a><a href="{anc}#apps">{u['nav_apps']}</a><a href="{anc}#acerca">{u['nav_about']}</a><a href="{sup}">{u['nav_support']}</a><a href="{base}pruebas/">{u['nav_tests']}</a><a class="nav-contacto" href="{anc}#contacto">{u['nav_contact']}</a>
+    <a href="{anc}#proyectos">{u['nav_work']}</a><a href="{anc}#apps">{u['nav_apps']}</a><a href="{anc}#acerca">{u['nav_about']}</a><a href="{sup}">{u['nav_support']}</a><a href="{base}{'en/beta/' if lang == 'en' else 'pruebas/'}">{u['nav_tests']}</a><a class="nav-contacto" href="{anc}#contacto">{u['nav_contact']}</a>
     <a class="idioma" href="{otro_href}" hreflang="{u['other_lang']}" lang="{u['other_lang']}">{u['other']}</a>{sonido}
   </nav>
 </div></header>
@@ -731,7 +733,7 @@ def generar(lang):
     stats = "".join(f"<li>{s.format(pub=pub, prox=prox)}</li>" for s in h["stats"])
     bio = "\n".join(f"      <p>{p}</p>" for p in h["bio"])
     img = "../img" if lang == "en" else "img"
-    base_pruebas = "../" if lang == "en" else ""
+    ruta_pruebas = "beta/" if lang == "en" else "pruebas/"
     con_id = {a["id"]: a for a in CATALOGO}
 
     def tel(foto, extra=""):
@@ -806,7 +808,7 @@ def generar(lang):
 <section class="contacto wrap" id="contacto" aria-labelledby="t-con">
   <h2 id="t-con">{h['con_t']}</h2>
   <p>{h['con_p']}</p>
-  <p class="hero-cta"><a class="btn-lima" href="mailto:{CONTACTO}">{h['con_mail']}</a>{linkedin}<a class="btn-borde" href="{base_pruebas}pruebas/">{h['con_beta']}</a></p>
+  <p class="hero-cta"><a class="btn-lima" href="mailto:{CONTACTO}">{h['con_mail']}</a>{linkedin}<a class="btn-borde" href="{ruta_pruebas}">{h['con_beta']}</a></p>
   <p class="correo-txt">{CONTACTO}</p>
   <p class="redes-txt">{h['redes_txt']}</p>
   <div class="redes">{enlaces_redes("red")}</div>
@@ -858,4 +860,5 @@ if __name__ == "__main__":
     iconos()
     generar("es")
     generar("en")
+    generar_beta()
     print(f"Sitio generado en {RAIZ} con {len(CATALOGO)} apps.")

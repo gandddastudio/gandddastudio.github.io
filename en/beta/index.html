@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beta Zone · Ganddda Studio</title>
+<meta name="description" content="Try Ganddda Studio apps before anyone else: join the tester group and download them from Google Play.">
+<link rel="alternate" hreflang="es" href="https://gandddastudio.github.io/pruebas/">
+<link rel="alternate" hreflang="en" href="https://gandddastudio.github.io/en/beta/">
+<link rel="icon" href="../../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday invitation: friendly, clear steps, a lineup worth showing off
+   IDEA the studio's shelf of apps under neon at night, like the Ganddda site («Noche eléctrica»)
+   PICTURE the 12 real app icons standing on a lit shelf, the first screen's centrepiece
+   COLOUR fixed night palette: noche #0E0B1F, crema text, lima for actions, lavanda and oro accents
+   TYPE Syne 800 for titles, Space Grotesk for text, Playfair italic only for the Ganddda wordmark
+   LAYOUT wordmark and title, then the shelf full width, then two steps, then app cards in 3/2/1 columns */
+:root{color-scheme:dark;--noche:#0E0B1F;--sup:#1A1534;--sup2:#221C44;--linea:rgba(247,241,230,.13);--crema:#F7F1E6;--suave:#B9B1CC;--oro:#F2C94C;--lima:#C6FF3D;--menta:#3EF0C1;--lavanda:#A98BFF;--coral:#FF5A4E}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:radial-gradient(900px 520px at 88% -8%,rgba(169,139,255,.24),transparent 60%),radial-gradient(700px 420px at -10% 28%,rgba(198,255,61,.09),transparent 60%),var(--noche);color:var(--crema);font:16px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(26px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.marca{font:600 italic clamp(22px,3vw,28px)/1 "Playfair Display",Georgia,serif;color:var(--crema);display:flex;align-items:baseline;gap:8px}
+.arriba{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.marca{text-decoration:none}
+.volver{color:var(--suave);font-size:15px;text-decoration:none;padding:10px 4px}
+.saltos{display:flex;gap:18px}
+.volver:hover{color:var(--crema)}
+.marca span{font:500 14px/1 "Space Grotesk",sans-serif;font-style:normal;color:var(--suave)}
+h1{font:800 clamp(34px,6vw,58px)/1.04 Syne,"Space Grotesk",sans-serif;letter-spacing:-.02em;margin:18px 0 10px;text-wrap:balance;max-width:16ch}
+.lead{font-size:clamp(16px,1.6vw,18px);color:var(--suave);max-width:60ch;margin:0}
+.repisa{margin-top:clamp(24px,4vw,40px);position:relative;padding:22px clamp(12px,2vw,24px) 0;border-radius:26px;background:linear-gradient(180deg,rgba(169,139,255,.10),rgba(169,139,255,.02))}
+.iconos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,2vw,22px);position:relative;z-index:1}
+.iconos a{display:block;text-decoration:none;transition:transform .25s ease}
+.iconos a:hover,.iconos a:focus-visible{transform:translateY(-6px)}
+.iconos img{width:100%;aspect-ratio:1;border-radius:22%;box-shadow:0 10px 18px rgba(0,0,0,.45),0 0 0 1px var(--linea)}
+.iconos small{display:block;text-align:center;font-size:13px;color:var(--suave);margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabla{height:16px;margin:16px calc(-1*clamp(12px,2vw,24px)) 0;border-radius:0 0 26px 26px;background:linear-gradient(180deg,#3a2f6e,#231c47);box-shadow:0 -2px 0 rgba(198,255,61,.55) inset,0 18px 40px rgba(198,255,61,.14)}
+.pasos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.paso{background:var(--sup);border:1px solid var(--linea);border-radius:22px;padding:22px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.num{width:44px;height:44px;border-radius:50%;background:var(--lima);color:var(--noche);font:800 22px/44px Syne,sans-serif;text-align:center}
+.paso h2{font:700 20px/1.2 Syne,sans-serif;margin:4px 0 6px}
+.paso p{margin:0 0 12px;color:var(--suave)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;font:700 15px/1 "Space Grotesk",sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.lima{background:var(--lima);color:var(--noche)}
+.btn.borde{background:transparent;color:var(--crema);box-shadow:inset 0 0 0 1.5px var(--linea)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:3px solid var(--lavanda);outline-offset:3px}
+.correo{font-weight:700;color:var(--crema);overflow-wrap:anywhere}
+h2.sec{font:800 clamp(26px,3.4vw,36px)/1.1 Syne,sans-serif;letter-spacing:-.01em;margin:0 0 6px}
+.sub{color:var(--suave);margin:0 0 20px}
+.grupo{font:700 15px/1 "Space Grotesk",sans-serif;color:var(--oro);margin:28px 0 12px}
+.cartas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.carta{background:var(--sup);border:1px solid var(--linea);border-radius:22px;padding:18px;display:grid;grid-template-columns:72px 1fr;gap:14px;grid-template-rows:1fr;align-items:start}
+.carta img{width:72px;height:72px;border-radius:22%}
+.carta h3{font:700 18px/1.2 "Space Grotesk",sans-serif;margin:2px 0 4px}
+.carta p{margin:0;color:var(--suave);font-size:15px}
+.acciones{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.acciones .btn{min-height:40px;padding:9px 14px;font-size:14px}
+.division{display:flex;align-items:center;gap:14px;margin:44px 0 6px;color:var(--menta);font:700 15px/1.2 "Space Grotesk",sans-serif;letter-spacing:.02em}
+.division:before,.division:after{content:"";flex:1;height:1px;background:var(--linea)}
+.division-nota{color:var(--suave);font-size:15px;margin:0 0 14px;text-align:center}
+.carta.prod{border-color:rgba(62,240,193,.35)}
+.listo{grid-column:1/-1;font-size:14px;color:var(--menta);background:rgba(62,240,193,.1);border-radius:12px;padding:10px 12px}
+.pronto{grid-column:1/-1;font-size:14px;color:var(--oro);background:rgba(242,201,76,.1);border-radius:12px;padding:10px 12px}
+.texto{background:var(--sup2);border:1px solid var(--linea);border-radius:22px;padding:20px;display:grid;gap:14px}
+.texto pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 "Space Grotesk",sans-serif;color:var(--crema);max-height:320px;overflow:auto}
+.aviso{color:var(--menta);font-weight:700;min-height:1.5em;margin:0}
+.notas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.notas div{border-top:2px solid var(--lavanda);padding-top:12px}
+.notas b{display:block;margin-bottom:4px}
+.notas p{margin:0;color:var(--suave);font-size:15px}
+footer{color:var(--suave);font-size:14px;border-top:1px solid var(--linea)}
+@media(max-width:1080px){.cartas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.notas{grid-template-columns:1fr}}
+@media(max-width:700px){.iconos{grid-template-columns:repeat(4,minmax(0,1fr))}.pasos,.cartas{grid-template-columns:1fr}}
+@media(max-width:560px){.iconos{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.iconos a{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="arriba"><a class="marca" href="../">Ganddda <span>Studio</span></a><nav class="saltos"><a class="volver" href="../">Back to the site</a><a class="volver" href="../../pruebas/" hreflang="es" lang="es">Español</a></nav></div>
+    <h1>Try them before anyone else</h1>
+    <p class="lead">Eight apps made in Mexico are in testing on Google Play, and seven are already in the store. Join with your Google account, install them for free and tell us what you think. Your feedback decides what launches.</p>
+    <div class="repisa">
+      <div class="iconos" id="repisa"></div>
+      <div class="tabla"></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap pasos">
+    <div class="paso">
+      <div class="num">1</div>
+      <div>
+        <h2>Join the tester group</h2>
+        <p>Sign in with the same Google account you use on the Play Store and tap “Join group”. You only do it once, and it works for every app.</p>
+        <a class="btn lima" href="https://groups.google.com/g/testers-ganddda" target="_blank" rel="noopener">Join the group</a>
+      </div>
+    </div>
+    <div class="paso">
+      <div class="num">2</div>
+      <div>
+        <h2>Open each app’s link</h2>
+        <p>Tap “Become a tester” and then “Download it on Google Play”. If it says you don’t have access, wait a few minutes after step 1.</p>
+        <a class="btn borde" href="#apps">See the apps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="apps" style="padding-top:8px">
+  <div class="wrap" id="catalogo">
+    <h2 class="sec">The apps</h2>
+    <p class="sub">“Join the test” signs you up; “Open in Play” works once you’re in.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="sec">Share it with a friend</h2>
+    <p class="sub">A ready-made message with every link. Copy it and send it to anyone you’d like to invite.</p>
+    <div class="texto">
+      <pre id="msj"></pre>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <button class="btn lima" id="copiar" type="button">Copy message</button>
+        <p class="aviso" id="aviso" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap notas">
+    <div><b>Keep them installed for 14 days</b><p>Google asks testers to use an app for two weeks before it can launch. Open it now and then, even for a minute.</p></div>
+    <div><b>Tell us everything</b><p>You can leave private feedback on the app’s Play page, or write to us at <span class="correo">gandddastudio@gmail.com</span>.</p></div>
+    <div><b>It’s free</b><p>In-app purchases are real; you don’t have to buy anything to test.</p></div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap"><a href="../">Ganddda Studio</a> · gandddastudio@gmail.com · <a href="../support.html">Support</a></div></footer>
+
+<script>
+{
+const apps=[
+ {g:'Games',n:'Diableros de la Central',i:'diableros',p:'com.ganddda.diableros',d:'Coming through! Haul the load across the market and collect all 21 cats.',prod:true},
+ {g:'Games',n:'Zzzap! Mosquito Smash',i:'zzzas',p:'com.ganddda.zzzas',d:'That buzzing won’t let you sleep! Move your phone, find it and… Zzzap!'},
+ {g:'Games',n:'¡Está antojándomeeeee!',i:'antojandome',p:'com.ganddda.esta_antojandome',d:'Build Mexican street food layer by layer before the craving wins.'},
+ {g:'Games',n:'Kneady Cats!',i:'michis',p:'com.ganddda.michis_amasadores',d:'Knead with cat paws, sculpt shapes and collect 21 cats. Purr purr!',prod:true},
+ {g:'Games',n:'Arrancones: La Herencia',i:'arrancones',p:'com.ganddda.arrancones',d:'Inherit a car wash, build your ride and win drag races on legendary streets.',prod:true},
+ {g:'Games',n:'Universensualidad',i:'universensualidad',p:'com.ganddda.universensualidad',d:'Flirt, study and survive nine semesters of college. Adults 18+ only.'},
+ {g:'Games',n:'Monarch Butterfly',i:'monarca',p:'com.ganddda.mariposa_monarca',d:'Fly with Pápalo from Canada to Mexico: match flowers and free butterflies.'},
+ {g:'For you',n:'My Coffee Says',i:'cafe',p:'com.ganddda.micafedice',d:'Read the bottom of your coffee cup and get your daily horoscope.',prod:true},
+ {g:'For you',n:'My Luck Today',i:'suerte',p:'com.ganddda.misuertehoy',d:'Your lucky color, number and phrase, every day.',prod:true},
+ {g:'For you',n:'Spanish Tarot',i:'tarot',p:'com.ganddda.tarotespanol',d:'Readings with the 40-card Spanish deck and the tarot. Ask and reflect.'},
+ {g:'For you',n:'WeQ',i:'weq',p:'com.ganddda.weq',d:'A pet on your screen that asks how you are and walks with you toward your goals.'},
+ {g:'Tools',n:'Hot Seat: Interview Practice',i:'silla',p:'com.ganddda.sillacaliente',d:'Rehearse your job interview with an interviewer who won’t go easy on you.',prod:true},
+ {g:'Tools',n:'Am I on Camera?',i:'megraban',p:'com.ganddda.me_graban',d:'Helps you look for hidden cameras in hotels, rentals and fitting rooms.',prod:true},
+ {g:'Tools',n:'Neon LED Sign',i:'letrero',p:'com.ganddda.letrero_neon',d:'Turn your phone into a neon or LED sign with your own message.'},
+ {g:'Tools',n:'Umbral: Paranormal Monitor',i:'umbral',p:'com.ganddda.umbral',d:'Watch the night with camera, EMF, knocks and sound. Everything gets logged.'}
+];
+const prueba=p=>'https://play.google.com/apps/testing/'+p;
+const tienda=p=>'https://play.google.com/store/apps/details?id='+p;
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const id=a=>'app-'+a.i;
+document.getElementById('repisa').innerHTML=apps.map(a=>`<a href="#${id(a)}"><img src="../../pruebas/img/${a.i}.png" alt="${esc(a.n)}"><small>${esc(a.n.split(':')[0])}</small></a>`).join('');
+const grupos=[...new Set(apps.map(a=>a.g))];
+const carta=a=>`<article class="carta" id="${id(a)}"><img src="../../pruebas/img/${a.i}.png" alt=""><div><h3>${esc(a.n)}</h3><p>${esc(a.d)}</p></div>${a.pronto?'<div class="pronto">Coming soon: still in internal testing. We’ll let you know when it opens.</div>':`<div class="acciones"><a class="btn lima" href="${prueba(a.p)}" target="_blank" rel="noopener">Join the test</a><a class="btn borde" href="${tienda(a.p)}" target="_blank" rel="noopener">Open in Play</a></div>${a.nueva?'<div class="pronto">Just arrived: if Play says it isn’t available yet, try again in a day or two.</div>':''}`}</article>`;
+const enPrueba=apps.filter(a=>!a.prod), enTienda=apps.filter(a=>a.prod);
+const cartaProd=a=>`<article class="carta prod" id="${id(a)}"><img src="../../pruebas/img/${a.i}.png" alt=""><div><h3>${esc(a.n)}</h3><p>${esc(a.d)}</p></div><div class="acciones"><a class="btn lima" href="${tienda(a.p)}" target="_blank" rel="noopener">Get it on Google Play</a></div><div class="listo">It’s in the store for everyone: download it and leave us a review.</div></article>`;
+document.getElementById('catalogo').insertAdjacentHTML('beforeend',[...new Set(enPrueba.map(a=>a.g))].map(g=>`<div class="grupo">${esc(g)}</div><div class="cartas">${enPrueba.filter(a=>a.g===g).map(carta).join('')}</div>`).join('')
+ +`<div class="division">Now in the store · Thank you, testers</div><p class="division-nota">These passed testing and download straight from Google Play.</p><div class="cartas">${enTienda.map(cartaProd).join('')}</div>`);
+const listas=apps.filter(a=>!a.pronto&&!a.prod);
+const msj=`Hi! I’d like to invite you to try Ganddda Studio apps before they launch 🙌
+
+1) Join the tester group (with your Play Store Google account):
+https://groups.google.com/g/testers-ganddda
+
+2) Open each app’s link, tap “Become a tester” and download it:
+${listas.map(a=>`• ${a.n}\n${prueba(a.p)}`).join('\n')}
+
+Keep them installed for 14 days and open them now and then. Thanks for the help!`;
+document.getElementById('msj').textContent=msj;
+const aviso=document.getElementById('aviso');
+document.getElementById('copiar').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(msj);aviso.textContent='Copied. Now you can paste it in any chat.';}
+  catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('msj'));const s=getSelection();s.removeAllRanges();s.addRange(r);aviso.textContent='It’s selected: copy it with Ctrl+C or press and hold.';}
+});
+}
+</script>
+</body>
+</html>
