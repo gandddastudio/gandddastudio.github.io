@@ -109,11 +109,11 @@ APPS = [
              "en": "What is on your phone is deleted when you uninstall the app or clear its data in Android settings. <b>What Google Play Games stores</b> (profile, achievements and scores) is deleted from <a href='https://play.google.com/games/profile'>your Play Games profile</a> or your <a href='https://myaccount.google.com/'>Google Account</a>. For ad data, see <a href='https://policies.google.com/privacy'>Google's privacy policy</a>.",
          }}),
     dict(slug="esta-antojandome", carpeta="esta_antojandome", id="com.ganddda.esta_antojandome",
-         actualizado={"es": "26 de diciembre de 2026", "en": "December 26, 2026"},
+         actualizado={"es": "30 de diciembre de 2026", "en": "December 30, 2026"},
          nombre={"es": "¡Está antojándomeeeee!", "en": "¡Está antojándomeeeee!"},
          lema={"es": "Arma antojos mexicanos por capas.",
                "en": "Build Mexican street-food cravings layer by layer."},
-         extras=[ADS],
+         extras=[ADS, IAP],
          datos={"es": [
              "<b>Fotos:</b> si tomas o eliges una foto para tu tarjeta, se usa solo en tu teléfono y solo se comparte cuando tú lo decides.",
              "<b>Notificaciones:</b> para el recordatorio del antojo del día, que puedes apagar o cambiar de hora en Opciones.",
@@ -470,11 +470,11 @@ SOLO_POLITICA = [
     dict(slug="universensualidad", carpeta="universensualidad", id="com.ganddda.universensualidad",
          icono="android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
          nombre={"es": "Universensualidad", "en": "Universensualidad"},
-         actualizado={"es": "8 de diciembre de 2026", "en": "December 8, 2026"},
-         extras=[],
+         actualizado={"es": "30 de diciembre de 2026", "en": "December 30, 2026"},
+         extras=[ADS, IAP], ads_con_kids=True,
          datos={"sum": {
-             "es": "Universensualidad no tiene anuncios, no pide registro y no se conecta a internet. Tu partida se queda en tu teléfono y no recopilamos ningún dato tuyo.",
-             "en": "Universensualidad has no ads, asks for no sign-up and does not connect to the internet. Your game stays on your phone and we don't collect any of your data.",
+             "es": "Universensualidad no pide registro y tu partida se queda en tu teléfono: Ganddda Studio no la recibe. La versión gratuita muestra anuncios de Google AdMob, que usa datos de tu dispositivo, y la compra opcional la procesa Google Play.",
+             "en": "Universensualidad asks for no sign-up and your game stays on your phone: Ganddda Studio never receives it. The free version shows Google AdMob ads, which use data from your device, and the optional purchase is processed by Google Play.",
          }, "es": [
              "<b>Tu partida:</b> tu nombre en el juego, tu carrera, tus calificaciones, tus relaciones y tus preferencias se guardan solo en tu teléfono.",
              "<b>Test inicial y avatar:</b> tus respuestas solo sirven para calcular las habilidades de tu personaje y se quedan en el teléfono.",
@@ -487,8 +487,8 @@ SOLO_POLITICA = [
              "es": "Universensualidad es solo para mayores de 18 años: trata temas de relaciones y sexualidad entre adultos (sin desnudos). Todos los personajes son adultos.",
              "en": "Universensualidad is for adults 18 and over only: it deals with relationships and sexuality between adults (no nudity). All characters are adults.",
          }, "del": {
-             "es": "Como tu partida está solo en tu teléfono, se borra al desinstalar la app o al borrar sus datos desde los ajustes de Android. Nosotros no tenemos ninguna copia.",
-             "en": "Since your game is only on your phone, it is deleted when you uninstall the app or clear its data in Android settings. We don't keep any copy.",
+             "es": "Como tu partida está solo en tu teléfono, se borra al desinstalar la app o al borrar sus datos desde los ajustes de Android. Nosotros no tenemos ninguna copia. Para los datos de anuncios, consulta la <a href='https://policies.google.com/privacy'>política de privacidad de Google</a>.",
+             "en": "Since your game is only on your phone, it is deleted when you uninstall the app or clear its data in Android settings. We don't keep any copy. For ad data, see <a href='https://policies.google.com/privacy'>Google's privacy policy</a>.",
          }}),
 ]
 
