@@ -490,6 +490,37 @@ SOLO_POLITICA = [
              "es": "Como tu partida está solo en tu teléfono, se borra al desinstalar la app o al borrar sus datos desde los ajustes de Android. Nosotros no tenemos ninguna copia. Para los datos de anuncios, consulta la <a href='https://policies.google.com/privacy'>política de privacidad de Google</a>.",
              "en": "Since your game is only on your phone, it is deleted when you uninstall the app or clear its data in Android settings. We don't keep any copy. For ad data, see <a href='https://policies.google.com/privacy'>Google's privacy policy</a>.",
          }}),
+    # La del visor es otra app: sin anuncios, y la compra y los logros son de Meta.
+    dict(slug="universensualidad-vr", carpeta="universensualidad", id="com.ganddda.universensualidad.quest",
+         icono="android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+         nombre={"es": "Universensualidad para Meta Quest", "en": "Universensualidad for Meta Quest"},
+         actualizado={"es": "31 de diciembre de 2026", "en": "December 31, 2026"},
+         extras=[IAP], omitir=("share",),
+         datos={"sum": {
+             "es": "Universensualidad para Meta Quest no pide registro, no tiene anuncios y tu partida se queda en tu visor: Ganddda Studio no la recibe. A Meta solo le llegan tu compra, si la haces, y los logros públicos que ganes.",
+             "en": "Universensualidad for Meta Quest asks for no sign-up, has no ads, and your game stays on your headset: Ganddda Studio never receives it. Meta only receives your purchase, if you make one, and the public achievements you earn.",
+         }, "es": [
+             "<b>Tu partida:</b> tu nombre en el juego, tu carrera, tus calificaciones, tus relaciones y tus preferencias se guardan solo en tu visor.",
+             "<b>Test inicial y avatar:</b> tus respuestas solo sirven para calcular las habilidades de tu personaje y se quedan en el visor.",
+             "<b>Tus manos, tus controles y tu cabeza:</b> el juego usa su posición en el momento para que apuntes y para acomodar lo que ves. No la guarda ni la envía.",
+             "<b>Logros:</b> los logros públicos se registran en tu perfil de Meta con el servicio de logros de Meta. Los íntimos y de salud son privados y nunca salen del visor.",
+             "<b>Tu cuenta de Meta:</b> el juego se conecta con los servicios de Meta en tu visor para saber si ya compraste el juego completo y para registrar tus logros. No recibimos ni guardamos tu nombre, tu correo ni tu identificador. Los datos de tu cuenta los administra Meta según su <a href='https://www.meta.com/legal/privacy-policy/'>política de privacidad</a>.",
+         ], "en": [
+             "<b>Your game:</b> your in-game name, major, grades, relationships and preferences are stored only on your headset.",
+             "<b>Starting quiz and avatar:</b> your answers are only used to calculate your character's skills and stay on the headset.",
+             "<b>Your hands, controllers and head:</b> the game uses their position in the moment so you can point and so what you see is placed correctly. It is not stored or sent.",
+             "<b>Achievements:</b> public achievements are recorded on your Meta profile through Meta's achievements service. Intimate and health achievements are private and never leave the headset.",
+             "<b>Your Meta account:</b> the game connects to Meta's services on your headset to check whether you already bought the full game and to record your achievements. We don't receive or store your name, email or identifier. Your account data is managed by Meta under <a href='https://www.meta.com/legal/privacy-policy/'>Meta's privacy policy</a>.",
+         ], "iap": {
+             "es": "El pago del juego completo lo procesa Meta. Ganddda Studio no recibe tu nombre ni los datos de tu tarjeta; el juego solo recibe la confirmación de que la compra está activa. Es un pago único, sin suscripción, y los reembolsos se piden a Meta.",
+             "en": "Payment for the full game is processed by Meta. Ganddda Studio never receives your name or card details; the game only receives confirmation that the purchase is active. It is a one-time payment, not a subscription, and refunds are requested from Meta.",
+         }, "kids": {
+             "es": "Universensualidad es solo para mayores de 18 años: trata temas de relaciones y sexualidad entre adultos (sin desnudos). Todos los personajes son adultos.",
+             "en": "Universensualidad is for adults 18 and over only: it deals with relationships and sexuality between adults (no nudity). All characters are adults.",
+         }, "del": {
+             "es": "Como tu partida está solo en tu visor, se borra al desinstalar el juego. Nosotros no tenemos ninguna copia. Los datos que guarda Meta (tu compra y tus logros públicos) se consultan y se borran desde tu cuenta de Meta; si necesitas ayuda, escríbenos a <a href='mailto:gandddastudio@gmail.com'>gandddastudio@gmail.com</a>.",
+             "en": "Since your game is only on your headset, it is deleted when you uninstall it. We don't keep any copy. The data Meta stores (your purchase and your public achievements) can be viewed and deleted from your Meta account; if you need help, write to <a href='mailto:gandddastudio@gmail.com'>gandddastudio@gmail.com</a>.",
+         }}),
 ]
 
 POLITICAS = {a["slug"]: a for a in APPS + SOLO_POLITICA}
@@ -835,7 +866,7 @@ def generar(lang):
         if ADS in a["extras"] and ("kids" not in a["datos"] or a.get("ads_con_kids")):
             secs.append(f"<h2>{t['ads_t']}</h2><p>{t['ads']}</p>")
         if IAP in a["extras"]:
-            secs.append(f"<h2>{t['iap_t']}</h2><p>{t['iap']}</p>")
+            secs.append(f"<h2>{t['iap_t']}</h2><p>{a['datos'].get('iap', {}).get(lang, t['iap'])}</p>")
         for k in ("share", "kids", "del", "chg"):
             if k in a.get("omitir", ()):
                 continue
