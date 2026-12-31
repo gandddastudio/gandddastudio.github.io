@@ -504,19 +504,21 @@ SOLO_POLITICA = [
              "<b>Test inicial y avatar:</b> tus respuestas solo sirven para calcular las habilidades de tu personaje y se quedan en el visor.",
              "<b>Tus manos, tus controles y tu cabeza:</b> el juego usa su posición en el momento para que apuntes y para acomodar lo que ves. No la guarda ni la envía.",
              "<b>Logros:</b> los logros públicos se registran en tu perfil de Meta con el servicio de logros de Meta. Los íntimos y de salud son privados y nunca salen del visor.",
+             "<b>Tu edad:</b> al abrir, el juego le pide a Meta el grupo de edad de tu cuenta (de 10 a 12, de 13 a 17, o 18 y más), solo para dejar entrar a personas adultas. No vemos tu fecha de nacimiento. Si Meta no lo sabe, el juego te pregunta si tienes 18 años o más. La respuesta se guarda en tu visor y no nos llega.",
              "<b>Tu cuenta de Meta:</b> el juego se conecta con los servicios de Meta en tu visor para saber si ya compraste el juego completo y para registrar tus logros. No recibimos ni guardamos tu nombre, tu correo ni tu identificador. Los datos de tu cuenta los administra Meta según su <a href='https://www.meta.com/legal/privacy-policy/'>política de privacidad</a>.",
          ], "en": [
              "<b>Your game:</b> your in-game name, major, grades, relationships and preferences are stored only on your headset.",
              "<b>Starting quiz and avatar:</b> your answers are only used to calculate your character's skills and stay on the headset.",
              "<b>Your hands, controllers and head:</b> the game uses their position in the moment so you can point and so what you see is placed correctly. It is not stored or sent.",
              "<b>Achievements:</b> public achievements are recorded on your Meta profile through Meta's achievements service. Intimate and health achievements are private and never leave the headset.",
+             "<b>Your age:</b> when it opens, the game asks Meta for your account's age group (10 to 12, 13 to 17, or 18 and over), only to let adults in. We never see your date of birth. If Meta doesn't know it, the game asks you whether you are 18 or older. The answer is stored on your headset and never reaches us.",
              "<b>Your Meta account:</b> the game connects to Meta's services on your headset to check whether you already bought the full game and to record your achievements. We don't receive or store your name, email or identifier. Your account data is managed by Meta under <a href='https://www.meta.com/legal/privacy-policy/'>Meta's privacy policy</a>.",
          ], "iap": {
              "es": "El pago del juego completo lo procesa Meta. Ganddda Studio no recibe tu nombre ni los datos de tu tarjeta; el juego solo recibe la confirmación de que la compra está activa. Es un pago único, sin suscripción, y los reembolsos se piden a Meta.",
              "en": "Payment for the full game is processed by Meta. Ganddda Studio never receives your name or card details; the game only receives confirmation that the purchase is active. It is a one-time payment, not a subscription, and refunds are requested from Meta.",
          }, "kids": {
-             "es": "Universensualidad es solo para mayores de 18 años: trata temas de relaciones y sexualidad entre adultos (sin desnudos). Todos los personajes son adultos.",
-             "en": "Universensualidad is for adults 18 and over only: it deals with relationships and sexuality between adults (no nudity). All characters are adults.",
+             "es": "Universensualidad es solo para mayores de 18 años: trata temas de relaciones y sexualidad entre adultos (sin desnudos). Todos los personajes son adultos. Con la cuenta de Meta de un menor de edad, el juego no deja entrar.",
+             "en": "Universensualidad is for adults 18 and over only: it deals with relationships and sexuality between adults (no nudity). All characters are adults. The game does not let anyone in with a Meta account that belongs to a minor.",
          }, "del": {
              "es": "Como tu partida está solo en tu visor, se borra al desinstalar el juego. Nosotros no tenemos ninguna copia. Los datos que guarda Meta (tu compra y tus logros públicos) se consultan y se borran desde tu cuenta de Meta; si necesitas ayuda, escríbenos a <a href='mailto:gandddastudio@gmail.com'>gandddastudio@gmail.com</a>.",
              "en": "Since your game is only on your headset, it is deleted when you uninstall it. We don't keep any copy. The data Meta stores (your purchase and your public achievements) can be viewed and deleted from your Meta account; if you need help, write to <a href='mailto:gandddastudio@gmail.com'>gandddastudio@gmail.com</a>.",
