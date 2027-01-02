@@ -494,25 +494,25 @@ SOLO_POLITICA = [
     dict(slug="universensualidad-vr", carpeta="universensualidad", id="com.ganddda.universensualidad.quest",
          icono="android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
          nombre={"es": "Universensualidad para Meta Quest", "en": "Universensualidad for Meta Quest"},
-         actualizado={"es": "31 de diciembre de 2026", "en": "December 31, 2026"},
+         actualizado={"es": "2 de enero de 2027", "en": "January 2, 2027"},
          extras=[IAP], omitir=("share",),
          datos={"sum": {
              "es": "Universensualidad para Meta Quest no pide registro, no tiene anuncios y tu partida se queda en tu visor: Ganddda Studio no la recibe. A Meta solo le llegan tu compra, si la haces, y los logros públicos que ganes.",
              "en": "Universensualidad for Meta Quest asks for no sign-up, has no ads, and your game stays on your headset: Ganddda Studio never receives it. Meta only receives your purchase, if you make one, and the public achievements you earn.",
          }, "es": [
-             "<b>Tu partida:</b> tu nombre en el juego, tu carrera, tus calificaciones, tus relaciones y tus preferencias se guardan solo en tu visor.",
+             "<b>Tu partida:</b> el nombre que le pones a tu personaje, su carrera, sus calificaciones, con qué personajes sale y los ajustes del juego. Sirven para que sigas donde te quedaste y se guardan solo en tu visor.",
              "<b>Test inicial y avatar:</b> tus respuestas solo sirven para calcular las habilidades de tu personaje y se quedan en el visor.",
              "<b>Tus manos, tus controles y tu cabeza:</b> el juego usa su posición en el momento para que apuntes y para acomodar lo que ves. No la guarda ni la envía.",
-             "<b>Logros:</b> los logros públicos se registran en tu perfil de Meta con el servicio de logros de Meta. Los íntimos y de salud son privados y nunca salen del visor.",
+             "<b>Logros:</b> los logros públicos se registran en tu perfil de Meta con el servicio de logros de Meta. Los íntimos y de salud hablan de lo que hace tu personaje, no de ti ni de tu salud: son privados y nunca salen del visor.",
              "<b>Tu edad:</b> al abrir, el juego le pide a Meta el grupo de edad de tu cuenta (de 10 a 12, de 13 a 17, o 18 y más), solo para dejar entrar a personas adultas. No vemos tu fecha de nacimiento. Si Meta no lo sabe, el juego te pregunta si tienes 18 años o más. La respuesta se guarda en tu visor y no nos llega.",
-             "<b>Tu cuenta de Meta:</b> el juego se conecta con los servicios de Meta en tu visor para saber si ya compraste el juego completo y para registrar tus logros. No recibimos ni guardamos tu nombre, tu correo ni tu identificador. Los datos de tu cuenta los administra Meta según su <a href='https://www.meta.com/legal/privacy-policy/'>política de privacidad</a>.",
+             "<b>Tu cuenta de Meta:</b> el juego se conecta con los servicios de Meta en tu visor para saber si ya compraste el juego completo, registrar tus logros y conocer tu grupo de edad. Para eso, Meta usa el identificador de tu cuenta; el juego no lo lee, no lo guarda y no lo comparte. Tampoco recibimos tu nombre ni tu correo. Los datos de tu cuenta los administra Meta según su <a href='https://www.meta.com/legal/privacy-policy/'>política de privacidad</a>.",
          ], "en": [
-             "<b>Your game:</b> your in-game name, major, grades, relationships and preferences are stored only on your headset.",
+             "<b>Your game:</b> the name you give your character, their major, their grades, which characters they date and the game settings. They are used so you can pick up where you left off, and they are stored only on your headset.",
              "<b>Starting quiz and avatar:</b> your answers are only used to calculate your character's skills and stay on the headset.",
              "<b>Your hands, controllers and head:</b> the game uses their position in the moment so you can point and so what you see is placed correctly. It is not stored or sent.",
-             "<b>Achievements:</b> public achievements are recorded on your Meta profile through Meta's achievements service. Intimate and health achievements are private and never leave the headset.",
+             "<b>Achievements:</b> public achievements are recorded on your Meta profile through Meta's achievements service. Intimate and health achievements are about what your character does, not about you or your health: they are private and never leave the headset.",
              "<b>Your age:</b> when it opens, the game asks Meta for your account's age group (10 to 12, 13 to 17, or 18 and over), only to let adults in. We never see your date of birth. If Meta doesn't know it, the game asks you whether you are 18 or older. The answer is stored on your headset and never reaches us.",
-             "<b>Your Meta account:</b> the game connects to Meta's services on your headset to check whether you already bought the full game and to record your achievements. We don't receive or store your name, email or identifier. Your account data is managed by Meta under <a href='https://www.meta.com/legal/privacy-policy/'>Meta's privacy policy</a>.",
+             "<b>Your Meta account:</b> the game connects to Meta's services on your headset to check whether you already bought the full game, record your achievements and get your age group. Meta uses your account's user ID for this; the game does not read, store or share it. We don't receive your name or email either. Your account data is managed by Meta under <a href='https://www.meta.com/legal/privacy-policy/'>Meta's privacy policy</a>.",
          ], "iap": {
              "es": "El pago del juego completo lo procesa Meta. Ganddda Studio no recibe tu nombre ni los datos de tu tarjeta; el juego solo recibe la confirmación de que la compra está activa. Es un pago único, sin suscripción, y los reembolsos se piden a Meta.",
              "en": "Payment for the full game is processed by Meta. Ganddda Studio never receives your name or card details; the game only receives confirmation that the purchase is active. It is a one-time payment, not a subscription, and refunds are requested from Meta.",
@@ -520,8 +520,8 @@ SOLO_POLITICA = [
              "es": "Universensualidad es solo para mayores de 18 años: trata temas de relaciones y sexualidad entre adultos (sin desnudos). Todos los personajes son adultos. Con la cuenta de Meta de un menor de edad, el juego no deja entrar.",
              "en": "Universensualidad is for adults 18 and over only: it deals with relationships and sexuality between adults (no nudity). All characters are adults. The game does not let anyone in with a Meta account that belongs to a minor.",
          }, "del": {
-             "es": "Como tu partida está solo en tu visor, se borra al desinstalar el juego. Nosotros no tenemos ninguna copia. Los datos que guarda Meta (tu compra y tus logros públicos) se consultan y se borran desde tu cuenta de Meta; si necesitas ayuda, escríbenos a <a href='mailto:gandddastudio@gmail.com'>gandddastudio@gmail.com</a>.",
-             "en": "Since your game is only on your headset, it is deleted when you uninstall it. We don't keep any copy. The data Meta stores (your purchase and your public achievements) can be viewed and deleted from your Meta account; if you need help, write to <a href='mailto:gandddastudio@gmail.com'>gandddastudio@gmail.com</a>.",
+             "es": "Como tu partida está solo en tu visor, se borra al desinstalar el juego. Nosotros no tenemos ninguna copia. Los datos que guarda Meta (tu compra y tus logros públicos) se administran desde tu cuenta de Meta. Cualquier persona, sin importar en qué país viva, también puede pedirnos que borremos sus datos: escribe a <a href='mailto:gandddastudio@gmail.com'>gandddastudio@gmail.com</a> con el asunto «Borrar mis datos». Es gratis, no hay excepciones y te contestamos qué se borró, o que no tenemos nada tuyo.",
+             "en": "Since your game is only on your headset, it is deleted when you uninstall it. We don't keep any copy. The data Meta stores (your purchase and your public achievements) is managed from your Meta account. Anyone, no matter which country they live in, can also ask us to delete their data: write to <a href='mailto:gandddastudio@gmail.com'>gandddastudio@gmail.com</a> with the subject “Delete my data”. It is free, there are no exceptions, and we will reply telling you what was deleted, or that we hold nothing about you.",
          }}),
 ]
 
